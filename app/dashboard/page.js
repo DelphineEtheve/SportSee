@@ -183,23 +183,28 @@ const weeklyDistance = weeklySessions.reduce(
             </div>
           </div>
       
-
-          <div className={styles.weeklyRunsContainer}>
-            <div className={styles.weeklyCard}>
-              <WeeklyRunsChart 
-                completedRuns={completedRuns} 
-                goal={weeklyGoal} 
-              />      
+          <div>
+            <div className={styles.weeklyHeading }>
+              <h2 className={styles.sectionTitle}>Cette semaine</h2>
+              <p className={styles.currentWeek}> Du 23/06/2025 au 29/06/2025</p>
             </div>
-      
-            <div className={styles.weeklyStats}>
-              <div className={styles.weeklyCard}> 
-                <h3>Durée de l'activité </h3>
-                <p>{weeklyDuration} minutes</p>
-              </div>
+            <div className={styles.weeklyRunsContainer}>
               <div className={styles.weeklyCard}>
-                <h3>Distance</h3>
-                <p>{weeklyDistance} km</p>
+                <WeeklyRunsChart 
+                  completedRuns={completedRuns} 
+                  goal={weeklyGoal} 
+                />      
+              </div>
+      
+              <div className={styles.weeklyStats}>
+                <div className={styles.weeklyCard}> 
+                 <h3>Durée de l'activité </h3>
+                  <p>{weeklyDuration} minutes</p>
+                </div>
+                <div className={styles.weeklyCard}>
+                  <h3>Distance</h3>
+                  <p>{weeklyDistance} km</p>
+                </div>
               </div>
             </div>
           </div>

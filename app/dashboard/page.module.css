@@ -140,6 +140,22 @@
   align-items: start;
 }
 
+.weeklyHeading {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+
+.weeklyHeading > h2,
+.weeklyHeading > p {
+  margin: 0;
+  padding: 4px 0;
+}
+
+
+
 .weeklyStats {
   display: grid;
   gap: 16px;
@@ -175,4 +191,11 @@
   padding: 24px;
   border-radius: 12px;
   background-color: #fff;
+}
+
+.currentWeek {
+  display: grid;
+  gap: 12px;
+  font-size: 16px;
+  color: #707070;
 }
