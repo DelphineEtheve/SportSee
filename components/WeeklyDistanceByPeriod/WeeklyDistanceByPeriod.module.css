@@ -3,6 +3,17 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
   gap: 8px;
+  height: 95px;
+}
+
+.chartHeading {
+  display: grid;
+  gap: 8px;
+}
+
+.average,
+.subtitle {
+  margin: 0;
 }
 
 .periodSelector {
@@ -28,6 +39,12 @@
   cursor: pointer;
 }
 
+.periodArrow:hover:not(:disabled) {
+  background-color: rgb(11 35 244 / 80%);
+  border-color: var(--sportsee-blue, #0b23f4);
+  color: #fff;
+}
+
 .chevron {
   line-height: 1;
   transform: translateY(-1px);
@@ -47,7 +64,10 @@
   font-size: 14px;
   font-weight: 400;
   line-height: 1.4;
+   grid-column: 1 / -1;
 }
+
+ 
 
 
 

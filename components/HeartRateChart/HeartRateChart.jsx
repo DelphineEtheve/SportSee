@@ -1,6 +1,7 @@
 'use client'
 
 import { Line, Bar, ComposedChart, ResponsiveContainer, XAxis, YAxis } from 'recharts'
+import styles from './HeartRateChart.module.css'
 
 export default function HeartRateChart({ data }) {
 
@@ -20,15 +21,19 @@ export default function HeartRateChart({ data }) {
   return (
     <section>
       
-      <h2>{averageHeartRate.toFixed(0)} bpm</h2>
-      <p>Fréquence cardiaque moyenne 4 dernières semaines</p> 
+     
 
       <ResponsiveContainer width="100%" height={280}>
-        <ComposedChart data={data}>
+        <ComposedChart data={data} margin={{ top: 12, bottom: 0 }}>
           <XAxis 
             dataKey="date" 
-            tickFormatter={formatDayLabel} />
-          <YAxis unit=" bpm" />
+            tickFormatter={formatDayLabel}
+            height={32}
+            tickLine={false}
+            tickMargin={10} />
+          <YAxis 
+            unit=" "
+            tickLine={false} />
           <Bar 
             dataKey="heartMinRate" 
             fill="#ffbdb2"
@@ -48,7 +53,17 @@ export default function HeartRateChart({ data }) {
             dot 
           />
         </ComposedChart>
+
       </ResponsiveContainer>
+      
+      <div className={styles.legend}>    
+          <span className={styles.legendBarMin} aria-hidden="true" />
+            BPM Min
+          <span className={styles.legendBarMax} aria-hidden="true" />
+            BPM Max
+          <span className={styles.legendLine} aria-hidden="true" /> 
+            BPM Moyenne 
+      </div>
     </section>
   )
 }

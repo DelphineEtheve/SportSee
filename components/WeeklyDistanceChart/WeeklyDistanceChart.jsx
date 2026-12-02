@@ -12,14 +12,20 @@ export default function WeeklyDistanceChart({ data }) {
  
     return (
     <section>
+        
+      <ResponsiveContainer width="100%" height={280}>
+        <BarChart data={data} margin={{ top: 12, bottom: 0 }}>
+          <XAxis 
+            dataKey="week" 
+            tickMargin={10}
+            height={32}
+            tickLine={false}
+          />
 
-      
-       
-
-      <ResponsiveContainer width="100%" height={240}>
-        <BarChart data={data}>
-          <XAxis dataKey="week" tickMargin={10}/>
-          <YAxis unit=" km" tickCount={4}/>
+          <YAxis 
+            unit=" km" 
+            tickCount={4} 
+            tickLine={false}/>
           <Bar 
             dataKey="distance" 
             fill="#b4b8ff" 

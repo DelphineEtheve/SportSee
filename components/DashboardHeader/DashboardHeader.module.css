@@ -47,6 +47,13 @@
   opacity: 1;
 }
 
+.nav button:hover,
+.nav button:focus-visible {
+  color: var(--sportsee-blue);
+  text-decoration: none;
+  
+}
+
 .nav .logout {
   padding-left: 20px;
   border-left: 1px solid #cdd1ff;

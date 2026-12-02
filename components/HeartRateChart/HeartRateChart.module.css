@@ -1,0 +1,43 @@
+.legend{
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  margin: 8px 0 0 40px;
+  color: #666;
+  font-size: 12px;
+}
+
+.legendBarMin {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #FCC1B6;
+}
+
+.legendBarMax {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #FF2D0A;
+  margin-left: 16px;
+}
+
+.legendLine {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 8px;
+  color: #B6BDFC;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+  margin-left: 16px;
+}
+
+.legendLine::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--sportsee-blue, #0b23f4);
+}

@@ -1,0 +1,74 @@
+.chartHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+}
+
+.chartHeading {
+  display: grid;
+  gap: 8px;
+}
+
+.average,
+.subtitle {
+  margin: 0;
+}
+
+.average {
+  margin: 0;
+  color: #F4320B;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.periodSelector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.periodArrow {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid #999;
+  border-radius: 10px;
+  background: #fff;
+  color: #333;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.periodArrow:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.periodArrow:hover:not(:disabled) {
+  background-color: rgb(11 35 244 / 80%);
+  border-color: var(--sportsee-blue, #0b23f4);
+  color: #fff;
+}
+
+.chevron {
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+.subtitle {
+  margin: 8px 0 24px;
+  color: #666;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+

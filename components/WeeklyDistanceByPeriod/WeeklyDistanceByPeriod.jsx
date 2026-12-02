@@ -39,44 +39,50 @@ export default function WeeklyDistanceByPeriod   ({ weeks, sessions }) {
 
     return (
   <>
+    {/* En-tête du graphique avec la distance moyenne */}
     <div className={styles.chartHeader}>
-    <p className={styles.average}>
-      {averageDistance.toLocaleString('fr-FR', {
-        maximumFractionDigits: 2,
-      })} km en moyenne
-    </p>
-
-   <div className={styles.periodSelector}>
-      <button
-        className={styles.periodArrow}
+        {/* Affichage de la distance moyenne sur les 4 semaines visibles */}
+        <p className={styles.average}>
+          {averageDistance.toLocaleString('fr-FR', {
+            maximumFractionDigits: 2,
+          })} km en moyenne
+        </p>
         
-        type="button"
-        aria-label="Semaine précédente"
-        disabled={lastWeekIndex ===3}
-        onClick={() => setWeekOffset((offset) => offset - 1)}
-      >
+      
+      {/*Affichage des boutons de navigation pour changer la période*/}
+      <div className={styles.periodSelector}>
+        <button
+          className={styles.periodArrow}
+          type="button"
+          aria-label="Semaine précédente"
+          disabled={lastWeekIndex ===3}
+          onClick={() => setWeekOffset((offset) => offset - 1)}
+        >
         <span className={styles.chevron} aria-hidden="true">‹</span>
-      </button>
+        </button>
 
-      <span>
-        {periodDateFormatter.format(new Date(visibleWeeks[0].start))}
-        {' – '}
-        {periodDateFormatter.format(new Date(visibleWeeks [3].end))}
-      </span>
+        <span>
+          {periodDateFormatter.format(new Date(visibleWeeks[0].start))}
+          {' – '}
+          {periodDateFormatter.format(new Date(visibleWeeks [3].end))}
+        </span>
 
-      <button
-        className={styles.periodArrow}
-        type="button"
-        aria-label="Semaine suivante"
-        disabled={lastWeekIndex === weeks.length - 1}
-        onClick={() => setWeekOffset((offset) => offset + 1)}
-      >
+        <button
+          className={styles.periodArrow}
+          type="button"
+          aria-label="Semaine suivante"
+          disabled={lastWeekIndex === weeks.length - 1}
+          onClick={() => setWeekOffset((offset) => offset + 1)}
+        >
         <span className={styles.chevron} aria-hidden="true">›</span>
-      </button>
+        </button>
+      </div>
+      
+      {/* Affichage du sous-titre  */}
+      <h3 className={styles.subtitle}>Total des kilomètres 4 dernières semaines</h3>
     </div>
-  </div>
 
-  <h3 className={styles.subtitle}>Total des kilomètres 4 dernièressemaines</h3>
+  {/*Appel du composant WeeklyDistanceChart pour afficher le graphique avec les données de distance hebdomadaire*/}
 
   <WeeklyDistanceChart data={weeklyDistanceData} />
    
