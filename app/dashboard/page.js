@@ -164,7 +164,7 @@ const weeklyDistance = weeklySessions.reduce(
           </div>
 
           <div>
-            <h2>Vos dernières performances</h2>
+            <h2 className={styles.sectionTitle}>Vos dernières performances</h2>
                       
             <div className={styles.performanceCharts}>
               <div className={styles.weeklyCard}> 

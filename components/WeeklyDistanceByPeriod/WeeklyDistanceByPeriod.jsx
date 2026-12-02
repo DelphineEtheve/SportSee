@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import WeeklyDistanceChart from '@/components/WeeklyDistanceChart/WeeklyDistanceChart'
+import styles from './WeeklyDistanceByPeriod.module.css'
 
 const periodDateFormatter = new Intl.DateTimeFormat('fr-FR', {
   day: 'numeric',
@@ -27,20 +28,34 @@ export default function WeeklyDistanceByPeriod   ({ weeks, sessions }) {
 
   return { week: `S${index + 1}`, distance }
 })
+  const totalDistance = weeklyDistanceData.reduce((total, week) => {
+        return total + week.distance
+  }, 0)
+  const averageDistance = totalDistance / weeklyDistanceData.length
+
     //if (!visibleWeeks.length) {
   //  return <p>Il n'y a pas de données pour cette période.</p>
   //}
 
     return (
   <>
-    <div>
+    <div className={styles.chartHeader}>
+    <p className={styles.average}>
+      {averageDistance.toLocaleString('fr-FR', {
+        maximumFractionDigits: 2,
+      })} km en moyenne
+    </p>
+
+   <div className={styles.periodSelector}>
       <button
+        className={styles.periodArrow}
+        
         type="button"
         aria-label="Semaine précédente"
         disabled={lastWeekIndex ===3}
         onClick={() => setWeekOffset((offset) => offset - 1)}
       >
-        ‹
+        <span className={styles.chevron} aria-hidden="true">‹</span>
       </button>
 
       <span>
@@ -50,18 +65,22 @@ export default function WeeklyDistanceByPeriod   ({ weeks, sessions }) {
       </span>
 
       <button
+        className={styles.periodArrow}
         type="button"
         aria-label="Semaine suivante"
         disabled={lastWeekIndex === weeks.length - 1}
         onClick={() => setWeekOffset((offset) => offset + 1)}
       >
-        ›
+        <span className={styles.chevron} aria-hidden="true">›</span>
       </button>
     </div>
+  </div>
 
-    <WeeklyDistanceChart 
-        data={weeklyDistanceData} 
-    />
+  <h3 className={styles.subtitle}>Total des kilomètres 4 dernièressemaines</h3>
+
+  <WeeklyDistanceChart data={weeklyDistanceData} />
+   
+
   </>
 )
 }

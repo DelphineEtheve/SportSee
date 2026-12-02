@@ -1,7 +1,7 @@
 
 .dashboardContainer {
   width: calc(100% - 104px);
-  max-width: 1120px;
+  max-width: 1200px;
   margin-inline: auto;
 }
 
@@ -81,7 +81,12 @@
   height:117;
 }
 
-.profileName {
+.sectionTitle {
+  padding: 0 0 32px;
+}
+
+.profileName,
+.sectionTitle {
   font-size: 22px;
   font-weight: 500;
   
@@ -125,7 +130,7 @@
 
 .performanceCharts {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
   gap: 24px;
 }
 .weeklyRunsContainer {

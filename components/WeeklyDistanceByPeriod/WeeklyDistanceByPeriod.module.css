@@ -1,0 +1,58 @@
+.chartHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+}
+
+.periodSelector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.periodArrow {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid #999;
+  border-radius: 10px;
+  background: #fff;
+  color: #333;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.chevron {
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+.average {
+  margin: 0;
+  color: var(--sportsee-blue);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 8px 0 24px;
+  color: #666;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+
+
+.periodArrow:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+

@@ -1,6 +1,7 @@
 'use client'
 
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from 'recharts'
+import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Legend } from 'recharts'
+import styles from './WeeklyDistanceChart.module.css'
 
 export default function WeeklyDistanceChart({ data }) {
     const totalDistance = data.reduce((total, week) => {
@@ -13,21 +14,25 @@ export default function WeeklyDistanceChart({ data }) {
     <section>
 
       
-        <h2>{averageDistance.toFixed(2)} km</h2>
-        <p>Total des kilomètres 4 dernières semaines</p>
+       
 
       <ResponsiveContainer width="100%" height={240}>
         <BarChart data={data}>
-          <XAxis dataKey="week" />
-          <YAxis unit=" km" />
+          <XAxis dataKey="week" tickMargin={10}/>
+          <YAxis unit=" km" tickCount={4}/>
           <Bar 
             dataKey="distance" 
             fill="#b4b8ff" 
             barSize={16} 
-            radius={8} 
+            radius={8}
+            name="Km"
         />
         </BarChart>
       </ResponsiveContainer>
+      <p className={styles.legend}>
+        <span className={styles.legendDot} aria-hidden="true" />
+          Km
+      </p>
     </section>
   )
 }
