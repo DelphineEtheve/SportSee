@@ -21,7 +21,7 @@ export default function DashboardHeader() {
         <Link href="/dashboard">Dashboard</Link>
 
         <button type="button" disabled>Coach AI</button>
-        <button type="button" disabled>Mon profil</button>
+        <Link href="/profil" > Mon profil</Link>
         <button type="button" className={styles.logout} disabled>
             Se déconnecter
         </button>

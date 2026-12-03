@@ -10,6 +10,7 @@ import WeeklyRunsChart from '@/components/WeeklyRunsChart/WeeklyRunsChart'
 import WeeklyDistanceChart from '@/components/WeeklyDistanceChart/WeeklyDistanceChart'
 import WeeklyDistanceByPeriod from '@/components/WeeklyDistanceByPeriod/WeeklyDistanceByPeriod'
 import DashboardFooter from '@/components/DashboardFooter/DashboardFooter'
+import ProfileIdentity from '@/components/ProfileIdentity/ProfileIdentity'
 
 
 
@@ -138,23 +139,8 @@ const weeklyDistance = weeklySessions.reduce(
             </section>
 
             <section className={styles.profileSummary} aria-label="Résumé du profil">
-              <div className={styles.profileIdentity}>
-                <div className={styles.profilePhoto} aria-hidden="true">
-                  <img className={styles.profileImage}
-                    src={profile.profilePicture}
-                    alt={`Photo de profil de l'utilisateur, ${profile.firstName} ${profile.lastName}`}                   
-                  />
-                </div>
-              
-                <div>
-                  <p className={styles.profileName}> {profile.firstName} {profile.lastName}</p>
-                  <p className={styles.profileSince}>Membre depuis le {new Date(profile.createdAt).toLocaleDateString('fr-FR', {
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric',
-                    timeZone: 'UTC',
-                  })}</p>
-                </div>
+              <div>
+                <ProfileIdentity profile={profile} />
               </div>
 
               <div className={styles.totalDistance}>

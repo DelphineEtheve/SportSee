@@ -1,0 +1,56 @@
+.profileIdentity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.profilePhoto {
+  width: 104px;
+  height: 117px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.profileImage{
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  width:100%;
+  height: 100%;
+  transition: transform 350ms ease-in-out;
+}
+
+.profilePhoto:hover .profileImage {
+  transform: scale(1.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profileImage {
+    transition: none;
+  }
+
+  .profilePhoto:hover .profileImage {
+    transform: none;
+  }
+}
+
+.profileIdentity h2 {
+  margin: 0 0 4px;
+}
+
+.profileName {
+  font-size: 22px;
+  font-weight: 500;
+  
+}
+
+.profileSince {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+
+
+
+
