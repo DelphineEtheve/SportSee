@@ -1,13 +1,15 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import styles from './DashboardHeader.module.css'
+import AnimatedLogoIcon from '../AnimatedLogoIcon/AnimatedLogoIcon'
 
 export default function DashboardHeader() {
   return (
     <header className={styles.header}>
-      <Link href="/dashboard" aria-label="SportSee — Tableau de bord">
+      <Link className={styles.logoLink} href="/dashboard" aria-label="SportSee — Tableau de bord">
+        <AnimatedLogoIcon />
         <Image
-          src="/images/Logo.png"
+          src="/images/LogoNom.png"
           alt="SportSee"
           width={160}
           height={24}

@@ -9,6 +9,7 @@ import mockSportsee from "../data/mockSportsee.json";
 import WeeklyRunsChart from '@/components/WeeklyRunsChart/WeeklyRunsChart'
 import WeeklyDistanceChart from '@/components/WeeklyDistanceChart/WeeklyDistanceChart'
 import WeeklyDistanceByPeriod from '@/components/WeeklyDistanceByPeriod/WeeklyDistanceByPeriod'
+import DashboardFooter from '@/components/DashboardFooter/DashboardFooter'
 
 
 
@@ -113,6 +114,7 @@ const weeklyDistance = weeklySessions.reduce(
   0,
 )
   return (
+  <>
    <div className={styles.dashboardContainer}> 
       <DashboardHeader />
       <main className={styles.dashboardMain}>
@@ -213,6 +215,8 @@ const weeklyDistance = weeklySessions.reduce(
               </div>
             </div>
           </div>
-       </main>
-  </div>
+       </main>  
+      </div>
+      <DashboardFooter />
+    </>
 )}

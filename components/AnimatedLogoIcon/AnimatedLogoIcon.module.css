@@ -1,0 +1,40 @@
+.logo {
+  display: block;
+  height: 20px;
+  width: auto;
+}
+
+.animatedLogo {
+  display: inline-grid;
+}
+
+.logoRest,
+.logoHover {
+  grid-area: 1 / 1;
+}
+
+.logoRest {
+  animation: logoFadeIn 1000ms ease-in-out 1ms both infinite alternate;
+}
+
+.logoHover {
+  opacity: 0;
+  animation: logoFadeOut 1000ms ease-in-out 1ms both infinite alternate;
+}
+
+@keyframes logoFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes logoFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logoRest,
+  .logoHover {
+    animation: none;
+  }
+}
