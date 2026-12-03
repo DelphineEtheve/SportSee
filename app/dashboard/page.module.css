@@ -161,11 +161,7 @@
   gap: 16px;
 }
 
-.weeklyCard {
-  background-color: white;
-  border-radius: 12px;
-  padding: 20px;
-}
+
 .performanceCharts {
   display: grid;
   grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
@@ -199,3 +195,40 @@
   font-size: 16px;
   color: #707070;
 }
+
+.weeklyStatTitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: #707070;
+  margin: 0;
+  padding-bottom: 19px;
+}
+
+.weeklyStatTimeValue {
+  font-size: 22px;
+  font-weight: 500;
+  color: #0B23F4;
+  margin: 0;
+}
+
+.weeklyStatTimeText {
+  font-size: 16px;
+  font-weight: 500;
+  color: #B6BDFC;
+  margin: 0;
+}
+.weeklyStatDistanceValue {
+  font-size: 22px;
+  font-weight: 500;
+  color: #F4320B;
+  margin: 0;
+  padding-right: 4px;
+}
+
+.weeklyStatDistanceText {
+  font-size: 16px;
+  font-weight: 500;
+  color: #FCC1B6;
+  margin: 0;
+}
+

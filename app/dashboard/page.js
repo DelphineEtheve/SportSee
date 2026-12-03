@@ -198,12 +198,17 @@ const weeklyDistance = weeklySessions.reduce(
       
               <div className={styles.weeklyStats}>
                 <div className={styles.weeklyCard}> 
-                 <h3>Durée de l'activité </h3>
-                  <p>{weeklyDuration} minutes</p>
+                 <h3 className={styles.weeklyStatTitle}>Durée de l'activité </h3>
+                  <p className={styles.weeklyStatTimeText}><span className={styles.weeklyStatTimeValue}>{weeklyDuration}</span> minutes</p>
                 </div>
                 <div className={styles.weeklyCard}>
-                  <h3>Distance</h3>
-                  <p>{weeklyDistance} km</p>
+                  <h3 className={styles.weeklyStatTitle}>Distance</h3>
+                  <p className={styles.weeklyStatDistanceText}>
+                    <span className={styles.weeklyStatDistanceValue}>
+                      {weeklyDistance.toFixed(1)} 
+                    </span> 
+                     kilomètres
+                  </p>
                 </div>
               </div>
             </div>

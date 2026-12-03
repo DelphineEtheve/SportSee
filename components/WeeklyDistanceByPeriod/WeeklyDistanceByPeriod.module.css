@@ -40,7 +40,7 @@
 }
 
 .periodArrow:hover:not(:disabled) {
-  background-color: rgb(11 35 244 / 80%);
+  background-color: #5465F7;
   border-color: var(--sportsee-blue, #0b23f4);
   color: #fff;
 }
