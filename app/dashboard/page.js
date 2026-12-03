@@ -132,8 +132,8 @@ const weeklyDistance = weeklySessions.reduce(
                  Posez vos questions sur votre programme, vos performances ou vos objectifs.
               </p>
 
-              <button type="button" className={styles.coachButton} disabled>
-                Lancer une conversation
+              <button type="button" className={styles.coachButton} aria-label="Lancer une conversation avec le coach AI">
+                <span className={styles.buttonLabel}>Lancer une conversation</span>
               </button>
             </section>
 
@@ -142,8 +142,7 @@ const weeklyDistance = weeklySessions.reduce(
                 <div className={styles.profilePhoto} aria-hidden="true">
                   <img className={styles.profileImage}
                     src={profile.profilePicture}
-                    alt={`Photo de profil de l'utilisateur, ${profile.firstName} ${profile.lastName}`}
-                    
+                    alt={`Photo de profil de l'utilisateur, ${profile.firstName} ${profile.lastName}`}                   
                   />
                 </div>
               
