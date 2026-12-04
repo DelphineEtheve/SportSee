@@ -19,9 +19,13 @@
 .periodSelector {
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 190px;
   white-space: nowrap;
 }
+
+
 .periodArrow {
   display: inline-grid;
   place-items: center;
@@ -76,3 +80,21 @@
   cursor: default;
 }
 
+.errorToast {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+  width: min(320px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border: 1px solid #f0b4b4;
+  border-left: 4px solid #c62828;
+  border-radius: 8px;
+  background: #fff;
+  color: #5f1d1d;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
+}
+
+.errorToast p {
+  margin: 6px 0 0;
+}

@@ -1,5 +1,3 @@
-import { cookies } from 'next/headers'
-import { redirect } from 'next/navigation'
 import Image from 'next/image'
 import styles from './page.module.css'
 import DashboardHeader from '@/components/DashboardHeader/DashboardHeader'
@@ -11,57 +9,36 @@ import WeeklyDistanceChart from '@/components/WeeklyDistanceChart/WeeklyDistance
 import WeeklyDistanceByPeriod from '@/components/WeeklyDistanceByPeriod/WeeklyDistanceByPeriod'
 import DashboardFooter from '@/components/DashboardFooter/DashboardFooter'
 import ProfileIdentity from '@/components/ProfileIdentity/ProfileIdentity'
-
+import getUserInfo from '@/lib/getUserInfo'
+import getUserActivity from '@/lib/getUserActivity'
 
 
 export default async function DashboardPage() {
  
   
 
- // Gestion de la session utilisateur avec le cookie 'sportsee_token'
-  const cookieStore = await cookies()
-  const token = cookieStore.get('sportsee_token')?.value
+ 
+ const userInfo = await getUserInfo()
+  const userActivity = await getUserActivity('2024-12-02', '2025-01-05')
 
-  
-  if (!token) {
-    redirect('/connexion')
-  }
-
-  const response = await fetch('http://localhost:8000/api/user-info', {
-    headers: { Authorization: `Bearer ${token}` },
-    cache: 'no-store',
-  })
-
-  if (response.status === 401 || response.status === 403) {
-    redirect('/connexion')
-  }
-
-  if (!response.ok) {
-    throw new Error('Impossible de vérifier la session SportSee.')
-  }
-
+  console.log(userActivity.length)
   // Récupération des données de l'utilisateur depuis le fichier mockSportsee.json
-  const {userActivity} = mockSportsee;
+  //const {userActivity} = mockSportsee;
 
   const { profile, statistics } = mockSportsee.userInfo
   const lifeTimeDistance = String(statistics.totalDistance)
 
   const sessionS4 =userActivity.filter((session) => {
-    return session.date >= "2024-12-30" && session.date <= "2025-01-05";
+    return session.date >= "2024-12-02" && session.date <= "2025-01-05";
   }).reduce((total, session) => {
     return total + session.distance;
   }, 0);
 
-  // Données pour tester le graphique des distances parcourues
-  const weeks = [
+ const weeks = [
   { week: 'S1', start: '2024-12-09', end: '2024-12-15' },
   { week: 'S2', start: '2024-12-16', end: '2024-12-22' },
   { week: 'S3', start: '2024-12-23', end: '2024-12-29' },
   { week: 'S4', start: '2024-12-30', end: '2025-01-05' },
-  ]
-  const distanceWeeks = [
-    { start: '2024-12-02', end: '2024-12-08' },
-    ...weeks,
   ]
 
 
@@ -156,8 +133,7 @@ const weeklyDistance = weeklySessions.reduce(
             <div className={styles.performanceCharts}>
               <div className={styles.weeklyCard}> 
                 <WeeklyDistanceByPeriod 
-                  weeks={distanceWeeks} 
-                  sessions={userActivity} 
+                   sessions={userActivity} 
                 />
               </div>
 
