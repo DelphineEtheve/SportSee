@@ -1,10 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import WeeklyDistanceChart from '@/components/WeeklyDistanceChart/WeeklyDistanceChart'
 import styles from './WeeklyDistanceByPeriod.module.css'
 import getCalendarWeek from '@/lib/getCalendarWeek'
-
+import useUserActivity from '@/hooks/useUserActivity'
 
 
 const periodDateFormatter = new Intl.DateTimeFormat('fr-FR', {
@@ -12,7 +12,7 @@ const periodDateFormatter = new Intl.DateTimeFormat('fr-FR', {
   month: 'short',
   timeZone: 'UTC',
 })
-
+// Fonction utilitaire pour formater une date en clé de date (YYYY-MM-DD)
 function toDateKey(date) {
   const year = date.getFullYear()
   const month = String(date.getMonth() + 1).padStart(2, '0')
@@ -21,14 +21,10 @@ function toDateKey(date) {
   return `${year}-${month}-${day}`
 }
 
+// Composant principal pour afficher la distance hebdomadaire sur une période de 4 semaines
 export default function WeeklyDistanceByPeriod({ sessions: initialSessions }) {
   const [weekOffset, setWeekOffset] = useState(0)
-  const [sessions, setSessions] = useState(initialSessions)
-  const [loadError, setLoadError] = useState('')
-
-  // Dans le composant, après avoir récupéré weekOffset
-  const { start, end } = getCalendarWeek(weekOffset)
-
+  
 
   const visibleWeeks = Array.from({ length: 4 }, (_, index) => {
   const { start, end } = getCalendarWeek(weekOffset - 3 + index)
@@ -40,49 +36,15 @@ export default function WeeklyDistanceByPeriod({ sessions: initialSessions }) {
   })
 
   const startWeek = visibleWeeks[0].start
-const endWeek = visibleWeeks[visibleWeeks.length - 1].end
+  const endWeek = visibleWeeks[visibleWeeks.length - 1].end
 
-useEffect(() => {
-  const controller = new AbortController()
-  const params = new URLSearchParams({ startWeek, endWeek })
+  const { sessions, loadError } = useUserActivity(
+    startWeek,
+    endWeek,
+    initialSessions,
+  )
 
-  async function loadSessions() {
-    const response = await fetch(`/api/user-activity?${params}`, {
-      cache: 'no-store',
-      signal: controller.signal,
-    })
-
-    if (response.status === 401 || response.status === 403) {
-      setSessions([])
-      window.location.replace('/')
-      return
-    }
-
-    if (!response.ok) {
-      throw new Error(`Échec du chargement des séances (${response.status}).`)
-    }
-
-    const data = await response.json()
-
-    if (!Array.isArray(data)) {
-      throw new Error('La réponse des séances n’est pas une liste.')
-    }
-
-    setSessions(data)
-    setLoadError('')
-  }
-
-  loadSessions().catch((error) => {
-    if (error instanceof DOMException && error.name === 'AbortError') return
-    
-    setSessions([])
-    setLoadError(
-      error instanceof Error ? error.message : 'Erreur de chargement des séances.',
-    )
-  })
-
-  return () => controller.abort()
-}, [startWeek, endWeek])
+  
 
  
 const weeklyDistanceData = visibleWeeks.map(({ start, end }, index) => {

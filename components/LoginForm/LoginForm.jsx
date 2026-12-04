@@ -29,7 +29,7 @@ async function handleSubmit(event) {
 return(
     <form className={styles.form} onSubmit={handleSubmit}>
         <div className={styles.field}>
-            <label htmlFor="username">Nom d'utilisateur</label>
+            <label htmlFor="username">Nom d&apos;utilisateur</label>
             <input
                 id="username"
                 name="username"
