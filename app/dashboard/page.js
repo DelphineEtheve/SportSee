@@ -1,97 +1,43 @@
 import Image from 'next/image'
 import styles from './page.module.css'
 import DashboardHeader from '@/components/DashboardHeader/DashboardHeader'
-import { PreviousWeekButton, WeekOffsetDisplay } from '@/components/ActivityPeriodTest/ActivityPeriodTest'
 import HeartRateByWeek from '@/components/HeartRateByWeek/HeartRateByWeek'
-import mockSportsee from "../data/mockSportsee.json";
-import WeeklyActivityByWeek from '@/components/WeeklyRunsChart/WeeklyActivityByWeek'
-import WeeklyDistanceChart from '@/components/WeeklyDistanceChart/WeeklyDistanceChart'
 import WeeklyDistanceByPeriod from '@/components/WeeklyDistanceByPeriod/WeeklyDistanceByPeriod'
 import DashboardFooter from '@/components/DashboardFooter/DashboardFooter'
 import ProfileIdentity from '@/components/ProfileIdentity/ProfileIdentity'
 import getUserInfo from '@/lib/getUserInfo'
 import getUserActivity from '@/lib/getUserActivity'
-import CurrentWeekLabel from '@/components/CurrentWeekLabel/CurrentWeekLabel'
-
-
+import { CurrentWeekLabel, WeeklyActivityByWeek,} from '@/components/BrowserWeekComponents'
 export default async function DashboardPage() {
  
   
 
  
- const userInfo = await getUserInfo()
+const userInfo = await getUserInfo()
+
+
+
+
+
   const userActivity = await getUserActivity('2024-12-02', '2025-01-05')
 
-  console.log(userActivity.length)
+ 
   // Récupération des données de l'utilisateur depuis le fichier mockSportsee.json
   //const {userActivity} = mockSportsee;
 
-  const { profile, statistics } = mockSportsee.userInfo
+  const { profile, statistics } = userInfo
   const lifeTimeDistance = String(statistics.totalDistance)
 
-  const sessionS4 =userActivity.filter((session) => {
-    return session.date >= "2024-12-02" && session.date <= "2025-01-05";
-  }).reduce((total, session) => {
-    return total + session.distance;
-  }, 0);
-
- const weeks = [
-  { week: 'S1', start: '2024-12-09', end: '2024-12-15' },
-  { week: 'S2', start: '2024-12-16', end: '2024-12-22' },
-  { week: 'S3', start: '2024-12-23', end: '2024-12-29' },
-  { week: 'S4', start: '2024-12-30', end: '2025-01-05' },
-  ]
-
-
-  const weeklyDistanceData = weeks.map(({ week, start, end }) => {
-    const sessions = userActivity.filter(
-      (session) => session.date >= start && session.date <= end,
-    )
-    const distance = sessions.reduce(
-      (total, session) => total + session.distance,
-    0,
-    )
-    return { week, distance }
-  })
-
-  const totalDistance = userActivity.reduce((total, session) => {
-    return total + session.distance;
-  }, 0);
-
-  // Données pour le graphique de la fréquence cardiaque
-  const averageHeartRate = userActivity[0].heartRate.average; 
-  
-
+ 
   // Données pour le graphique des courses hebdomadaires
-  const weeklyGoal = 6;
-  
-  const selectedWeek = weeks[weeks.length - 1]
+  //const weeklyGoal = 6;
+  console.log({
+  userInfoKeys: Object.keys(userInfo ?? {}),
+  profileKeys: Object.keys(userInfo?.profile ?? {}),
+  statisticsKeys: Object.keys(userInfo?.statistics ?? {}),
 
-  const weeklySessions = userActivity.filter(
-    (session) =>
-      session.date >= selectedWeek.start && session.date <= selectedWeek.end,
-  )
-
-  const heartRateData = weeklySessions.map((session) => ({
-    date: session.date,
-    heartAverageRate: session.heartRate.average,
-    heartMaxRate: session.heartRate.max,
-    heartMinRate: session.heartRate.min,
-  }));
-
-
-  
-
-  // Données pour les cartes de durée et de distance
-  const weeklyDuration = weeklySessions.reduce(
-  (total, session) => total + session.duration,
-  0,
-)
-
-const weeklyDistance = weeklySessions.reduce(
-  (total, session) => total + session.distance,
-  0,
-)
+})
+  const weeklyGoal = userInfo?.weeklyGoal ?? 6; // Valeur par défaut si weeklyGoal est undefined
   return (
   <>
    <div className={styles.dashboardContainer}> 

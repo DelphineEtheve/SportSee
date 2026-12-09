@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+
 import getCalendarWeek from '@/lib/getCalendarWeek'
 
 const dateFormatter = new Intl.DateTimeFormat('fr-FR', {
@@ -9,16 +9,12 @@ const dateFormatter = new Intl.DateTimeFormat('fr-FR', {
   year: 'numeric',
 })
 
+
+
 export default function CurrentWeekLabel({ className }) {
-  const [week, setWeek] = useState(null)
-
-  useEffect(() => {
-    setWeek(getCalendarWeek())
-  }, [])
-
-  if (!week) {
-    return <p className={className}>Calcul des dates…</p>
-  }
+    
+ const week = getCalendarWeek()
+ 
 
   return (
     <p className={className}>

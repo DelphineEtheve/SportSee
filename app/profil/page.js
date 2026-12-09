@@ -1,6 +1,4 @@
 import getUserInfo from '@/lib/getUserInfo'
-import mockSportsee from "../data/mockSportsee.json";
-import Image from 'next/image'
 import DashboardHeader from '@/components/DashboardHeader/DashboardHeader'
 import DashboardFooter from '@/components/DashboardFooter/DashboardFooter'
 import ProfileIdentity from '@/components/ProfileIdentity/ProfileIdentity'
@@ -8,15 +6,13 @@ import styles from './page.module.css'
 
 export default async function MonProfilPage() {
   
- await getUserInfo()
 
- /* const { profile, statistics } = await getUserInfo()*/
+
+ const { profile, statistics } = await getUserInfo()
 
     
-  // Ici, vous pouvez utiliser le token pour récupérer les informations du profil utilisateur
-  const {userActivity} = mockSportsee;
-
-  const { profile, statistics } = mockSportsee.userInfo
+  
+ 
 
   return (
     <>
@@ -48,7 +44,7 @@ export default async function MonProfilPage() {
                             timeZone: 'UTC',
                         })}</p>
                     </div>
-                    
+
                     <div className={styles.activitySummaryContent}>
                         <div className={styles.statCard}>
                             <p>Temps total couru</p>

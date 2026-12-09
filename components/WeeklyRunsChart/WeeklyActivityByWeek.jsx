@@ -1,6 +1,5 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import getCalendarWeek from '@/lib/getCalendarWeek'
 import { toDateKey } from '@/lib/dateUtils'
 import useUserActivity from '@/hooks/useUserActivity'
@@ -11,15 +10,9 @@ export default function WeeklyActivityByWeek({
   goal,
   classNames,
 }) {
-  const [week, setWeek] = useState(null)
+  
 
-  useEffect(() => {
-    setWeek(getCalendarWeek())
-  }, [])
-
-  if (!week) {
-    return <p>Calcul des dates…</p>
-  }
+  const week = getCalendarWeek()
 
   return (
     <WeeklyActivityForWeek
