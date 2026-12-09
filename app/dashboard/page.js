@@ -4,7 +4,7 @@ import DashboardHeader from '@/components/DashboardHeader/DashboardHeader'
 import { PreviousWeekButton, WeekOffsetDisplay } from '@/components/ActivityPeriodTest/ActivityPeriodTest'
 import HeartRateByWeek from '@/components/HeartRateByWeek/HeartRateByWeek'
 import mockSportsee from "../data/mockSportsee.json";
-import WeeklyRunsByWeek from '@/components/WeeklyRunsChart/WeeklyRunsByWeek'
+import WeeklyActivityByWeek from '@/components/WeeklyRunsChart/WeeklyActivityByWeek'
 import WeeklyDistanceChart from '@/components/WeeklyDistanceChart/WeeklyDistanceChart'
 import WeeklyDistanceByPeriod from '@/components/WeeklyDistanceByPeriod/WeeklyDistanceByPeriod'
 import DashboardFooter from '@/components/DashboardFooter/DashboardFooter'
@@ -151,31 +151,21 @@ const weeklyDistance = weeklySessions.reduce(
               <h2 className={styles.sectionTitle}>Cette semaine</h2>
               <CurrentWeekLabel className={styles.currentWeek} />
             </div>
-            <div className={styles.weeklyRunsContainer}>
-              <div className={styles.weeklyCard}>
-                <WeeklyRunsByWeek 
-                  initialSessions={userActivity} 
-                  goal={weeklyGoal} 
-                />      
-              </div>
-      
-              <div className={styles.weeklyStats}>
-                <div className={styles.weeklyCard}> 
-                 <h3 className={styles.weeklyStatTitle}>Durée de l&apos;activité </h3>
-                  <p className={styles.weeklyStatTimeText}><span className={styles.weeklyStatTimeValue}>{weeklyDuration}</span> minutes</p>
-                </div>
-                <div className={styles.weeklyCard}>
-                  <h3 className={styles.weeklyStatTitle}>Distance</h3>
-                  <p className={styles.weeklyStatDistanceText}>
-                    <span className={styles.weeklyStatDistanceValue}>
-                      {weeklyDistance.toFixed(1)} 
-                    </span> 
-                     kilomètres
-                  </p>
-                </div>
-              </div>
+              <WeeklyActivityByWeek
+                initialSessions={userActivity}
+                goal={weeklyGoal}
+                classNames={{
+                  container: styles.weeklyRunsContainer,
+                  card: styles.weeklyCard,
+                  stats: styles.weeklyStats,
+                  statTitle: styles.weeklyStatTitle,
+                  durationText: styles.weeklyStatTimeText,
+                  durationValue: styles.weeklyStatTimeValue,
+                  distanceText: styles.weeklyStatDistanceText,
+                  distanceValue: styles.weeklyStatDistanceValue,
+                }}
+              />
             </div>
-          </div>
        </main>  
       </div>
       <DashboardFooter />
