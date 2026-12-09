@@ -51,6 +51,7 @@ export default function HeartRateChart({ data }) {
             stroke="#1735ff" 
             strokeWidth={2}
             dot 
+            connectNulls
           />
         </ComposedChart>
 

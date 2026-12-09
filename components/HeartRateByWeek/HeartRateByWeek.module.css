@@ -26,8 +26,10 @@
 .periodSelector {
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
   white-space: nowrap;
+  box-sizing: border-box;
+  width: 190px;
 }
 
 .periodArrow {

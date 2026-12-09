@@ -139,7 +139,6 @@ const weeklyDistance = weeklySessions.reduce(
 
               <div className={styles.weeklyCard}>
                 <HeartRateByWeek 
-                  weeks={weeks} 
                   sessions={userActivity} 
                 /> 
               </div>

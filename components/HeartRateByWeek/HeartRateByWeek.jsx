@@ -2,42 +2,56 @@
 
 import { useContext } from 'react'
 import { ActivityPeriodContext } from '@/context/ActivityPeriodContext'
+import { periodDateFormatter, toDateKey } from '@/lib/dateUtils'
+import getCalendarWeek from '@/lib/getCalendarWeek'
+import useUserActivity from '@/hooks/useUserActivity'
 import HeartRateChart from '@/components/HeartRateChart/HeartRateChart'
 import styles from './HeartRateByWeek.module.css'
 
-const periodDateFormatter = new Intl.DateTimeFormat('fr-FR', {
-  day: 'numeric',
-  month: 'short',
-  timeZone: 'UTC',
-})
 
-export default function HeartRateByWeek({ weeks, sessions }) {
-  const { weekOffset,setWeekOffset } = useContext(ActivityPeriodContext)
-  const weekIndex = weeks.length - 1 + weekOffset
-  const week = weeks[weekIndex]
+export default function HeartRateByWeek({ sessions: initialSessions }) {
+  const { weekOffset, setWeekOffset } = useContext(ActivityPeriodContext)
+  const { start, end } = getCalendarWeek(weekOffset)
+  const startWeek = toDateKey(start)
+  const endWeek = toDateKey(end)
 
-  if (!week) {
-    return <p>Cette semaine est hors de la période du mock.</p>
+  const { sessions, loadError } = useUserActivity(
+  startWeek,
+  endWeek,
+  initialSessions,
+  )
+
+  
+ const sessionsInWeek = sessions.filter(
+  (session) => session.date >= startWeek && session.date <= endWeek,
+)
+
+const averageHeartRate =
+  sessionsInWeek.length > 0
+    ? sessionsInWeek.reduce(
+        (total, session) => total + session.heartRate.average,
+        0,
+      ) / sessionsInWeek.length
+    : null
+
+const sessionsByDate = new Map(
+  sessionsInWeek.map((session) => [session.date, session]),
+)
+
+const heartRateData = Array.from({ length: 7 }, (_, dayOffset) => {
+  const day = new Date(start)
+  day.setDate(start.getDate() + dayOffset)
+
+  const date = toDateKey(day)
+  const session = sessionsByDate.get(date)
+
+  return {
+    date,
+    heartMinRate: session?.heartRate.min ?? null,
+    heartMaxRate: session?.heartRate.max ?? null,
+    heartAverageRate: session?.heartRate.average ?? null,
   }
-
-  const heartRateData = sessions
-    .filter((session) => session.date >= week.start && session.date <= week.end)
-    .map((session) => ({
-      date: session.date,
-      heartMinRate: session.heartRate.min,
-      heartMaxRate: session.heartRate.max,
-      heartAverageRate: session.heartRate.average,
-    }))
-
-    const totalHeartRate = heartRateData.reduce(
-      (total, session) => total + session.heartAverageRate,
-      0,
-    )
-
-    const averageHeartRate = heartRateData.length > 0
-      ? totalHeartRate / heartRateData.length
-      : null
-
+})
 
   return (
   <>
@@ -46,7 +60,7 @@ export default function HeartRateByWeek({ weeks, sessions }) {
         <p className={styles.average}>
           {averageHeartRate === null ? '—' : `${averageHeartRate.toFixed(0)} BPM`}
         </p>
-        <h3 className={styles.subtitle}>Fréquence cardiaque moyenne 4 dernières semaines</h3>
+        <h3 className={styles.subtitle}>Fréquence cardiaque moyenne </h3>
       </div>
 
       <div className={styles.periodSelector}>
@@ -54,23 +68,22 @@ export default function HeartRateByWeek({ weeks, sessions }) {
           className={styles.periodArrow}
           type="button"
           aria-label="Semaine précédente"
-          disabled={weekIndex === 0}
           onClick={() => setWeekOffset((offset) => offset - 1)}
         >
          <span className={styles.chevron} aria-hidden="true">‹</span>
        </button>
 
         <span>
-          {periodDateFormatter.format(new Date(week.start))}
+          {periodDateFormatter.format(new Date(startWeek))}
           {' – '}
-          {periodDateFormatter.format(new Date(week.end))}
+          {periodDateFormatter.format(new Date(endWeek))}
         </span>
 
         <button
           className={styles.periodArrow}
          type="button"
           aria-label="Semaine suivante"
-          disabled={weekIndex === weeks.length - 1}
+          disabled={weekOffset >= 0}
           onClick={() => setWeekOffset((offset) => offset + 1)}
         >
          <span className={styles.chevron} aria-hidden="true">›</span>
@@ -79,11 +92,14 @@ export default function HeartRateByWeek({ weeks, sessions }) {
     </div>
     
 
-   {heartRateData.length > 0 ? (
-      <HeartRateChart data={heartRateData} />
-    ) : (
-      <p>Aucune séance pour cette semaine.</p>
-    )}
+  {loadError ? (
+  <p role="alert">{loadError}</p>
+) : (
+  <>
+    {sessionsInWeek.length === 0 && <p>Aucune séance pour cette semaine.</p>}
+    <HeartRateChart data={heartRateData} />
   </>
-)
+)}
+  </>
+  )
 }
