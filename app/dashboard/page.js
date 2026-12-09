@@ -4,13 +4,14 @@ import DashboardHeader from '@/components/DashboardHeader/DashboardHeader'
 import { PreviousWeekButton, WeekOffsetDisplay } from '@/components/ActivityPeriodTest/ActivityPeriodTest'
 import HeartRateByWeek from '@/components/HeartRateByWeek/HeartRateByWeek'
 import mockSportsee from "../data/mockSportsee.json";
-import WeeklyRunsChart from '@/components/WeeklyRunsChart/WeeklyRunsChart'
+import WeeklyRunsByWeek from '@/components/WeeklyRunsChart/WeeklyRunsByWeek'
 import WeeklyDistanceChart from '@/components/WeeklyDistanceChart/WeeklyDistanceChart'
 import WeeklyDistanceByPeriod from '@/components/WeeklyDistanceByPeriod/WeeklyDistanceByPeriod'
 import DashboardFooter from '@/components/DashboardFooter/DashboardFooter'
 import ProfileIdentity from '@/components/ProfileIdentity/ProfileIdentity'
 import getUserInfo from '@/lib/getUserInfo'
 import getUserActivity from '@/lib/getUserActivity'
+import CurrentWeekLabel from '@/components/CurrentWeekLabel/CurrentWeekLabel'
 
 
 export default async function DashboardPage() {
@@ -79,7 +80,7 @@ export default async function DashboardPage() {
   }));
 
 
-  const completedRuns = weeklySessions.length
+  
 
   // Données pour les cartes de durée et de distance
   const weeklyDuration = weeklySessions.reduce(
@@ -148,12 +149,12 @@ const weeklyDistance = weeklySessions.reduce(
           <div>
             <div className={styles.weeklyHeading }>
               <h2 className={styles.sectionTitle}>Cette semaine</h2>
-              <p className={styles.currentWeek}> Du 23/06/2025 au 29/06/2025</p>
+              <CurrentWeekLabel className={styles.currentWeek} />
             </div>
             <div className={styles.weeklyRunsContainer}>
               <div className={styles.weeklyCard}>
-                <WeeklyRunsChart 
-                  completedRuns={completedRuns} 
+                <WeeklyRunsByWeek 
+                  initialSessions={userActivity} 
                   goal={weeklyGoal} 
                 />      
               </div>
