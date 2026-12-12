@@ -23,8 +23,11 @@ export default function Home() {
         <LoginForm />
       </section>
       </div>
-
-      <div className={styles.hero} />
+      <div className={styles.hero}>
+        <p className={styles.loginFooter}>
+          Analysez vos performances en un clin d&apos;oeil, suivez vos progrès et atteignez vos objectifs.
+        </p>
+      </div>
     </main>
   );
 }

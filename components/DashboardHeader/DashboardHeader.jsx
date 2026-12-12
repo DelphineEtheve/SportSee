@@ -2,6 +2,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import styles from './DashboardHeader.module.css'
 import AnimatedLogoIcon from '../AnimatedLogoIcon/AnimatedLogoIcon'
+import LogoutButton from '../Logout/LogoutButton'
+
 
 export default function DashboardHeader() {
   return (
@@ -22,9 +24,7 @@ export default function DashboardHeader() {
 
         <button type="button" disabled>Coach AI</button>
         <Link href="/profil" > Mon profil</Link>
-        <button type="button" className={styles.logout} disabled>
-            Se déconnecter
-        </button>
+        <LogoutButton className={styles.logout} />
       </nav>
     </header>
   )
