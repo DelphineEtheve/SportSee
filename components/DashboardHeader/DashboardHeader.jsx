@@ -3,7 +3,7 @@ import Link from 'next/link'
 import styles from './DashboardHeader.module.css'
 import AnimatedLogoIcon from '../AnimatedLogoIcon/AnimatedLogoIcon'
 import LogoutButton from '../Logout/LogoutButton'
-
+import ChatModal from '../ChatModal/ChatModal'
 
 export default function DashboardHeader() {
   return (
@@ -22,7 +22,7 @@ export default function DashboardHeader() {
       <nav className={styles.nav} aria-label="Navigation principale">
         <Link href="/dashboard">Dashboard</Link>
 
-        <button type="button" disabled>Coach AI</button>
+       <ChatModal />
         <Link href="/profil" > Mon profil</Link>
         <LogoutButton className={styles.logout} />
       </nav>
