@@ -1,0 +1,73 @@
+/* Conteneur des suggestions */
+
+.suggestions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+
+  width: 100%;
+}
+
+/* Bouton de suggestion */
+
+.suggestions .suggestionButton {
+  display: flex;
+  align-items: flex-start;
+
+  min-height: 96px;
+
+  padding: 20px;
+
+  background-color: #f2f3ff;
+  color: #555555;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Survol des suggestions */
+
+.suggestions .suggestionButton:hover {
+  background-color: #e6e9ff;
+  border-color: var(--sportsee-blue);
+  color: var(--sportsee-blue);
+  transform: none;
+}
+
+/* Navigation au clavier */
+
+.suggestions .suggestionButton:focus-visible {
+  outline: 2px solid var(--sportsee-blue);
+  outline-offset: 3px;
+
+  color: var(--sportsee-blue);
+  transform: none;
+}
+
+/* Adaptation aux petits écrans */
+
+@media (max-width: 768px) {
+  .suggestions {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .suggestions .suggestionButton {
+    min-height: 60px;
+    padding: 16px;
+  }
+}
