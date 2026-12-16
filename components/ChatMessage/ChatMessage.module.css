@@ -1,0 +1,144 @@
+/* Ligne contenant un message et son avatar */
+
+.messageRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+
+  width: 100%;
+}
+
+/* Alignement du message utilisateur */
+
+.userRow {
+  justify-content: flex-end;
+}
+
+/* Alignement du message du coach */
+
+.assistantRow {
+  justify-content: flex-start;
+}
+
+/* Conteneur du texte et du nom de l'auteur */
+
+.messageContent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+  max-width: 75%;
+}
+
+/* Propriétés communes aux bulles */
+
+.bubble {
+  padding: 16px 24px;
+
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+
+  color: #171717;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Bulle de l'utilisateur */
+
+.userBubble {
+  background-color: #ffded8;
+  border-radius: 24px 24px 0 24px;
+}
+
+/* Bulle du Coach AI */
+
+.assistantBubble {
+  background-color: #e8e8e8;
+  border-radius: 24px 24px 24px 0;
+}
+
+/* Nom du coach */
+
+.coachName {
+  padding-left: 12px;
+
+  font-size: 0.875rem;
+  font-weight: 400;
+
+  color: #666666;
+}
+
+/* Propriétés communes aux avatars */
+
+.coachAvatar,
+.userAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* Avatar du Coach AI */
+
+.coachAvatar {
+  background-color: #ff3b0a;
+  color: #ffffff;
+
+  font-size: 1.25rem;
+}
+
+/* Avatar temporaire de l'utilisateur */
+
+.userAvatar {
+  background-color: #e8e8e8;
+
+  font-size: 1.25rem;
+}
+
+/* Texte accessible aux lecteurs d'écran */
+
+.srOnly {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  overflow: hidden;
+
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Adaptation aux petits écrans */
+
+@media (max-width: 768px) {
+  .messageRow {
+    gap: 10px;
+  }
+
+  .messageContent {
+    max-width: 85%;
+  }
+
+  .bubble {
+    padding: 12px 16px;
+    font-size: 0.9375rem;
+  }
+
+  .coachAvatar,
+  .userAvatar {
+    width: 32px;
+    height: 32px;
+  }
+}
