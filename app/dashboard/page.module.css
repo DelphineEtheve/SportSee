@@ -33,7 +33,7 @@
   color: var(--sportsee-blue);
 }
 
-.coachBanner p {
+.coachBanner > p {
   display: flex;
   align-items: center;
   gap: 14px;

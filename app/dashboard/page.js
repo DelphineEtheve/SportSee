@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import styles from './page.module.css'
+import ChatModal from '@/components/ChatModal/ChatModal'
 import DashboardHeader from '@/components/DashboardHeader/DashboardHeader'
 import HeartRateByWeek from '@/components/HeartRateByWeek/HeartRateByWeek'
 import WeeklyDistanceByPeriod from '@/components/WeeklyDistanceByPeriod/WeeklyDistanceByPeriod'
@@ -41,7 +42,9 @@ const userInfo = await getUserInfo()
   return (
   <>
    <div className={styles.dashboardContainer}> 
-      <DashboardHeader />
+      <DashboardHeader/>
+
+
       <main className={styles.dashboardMain}>
          <h1 className={styles.visuallyHidden}>Tableau de bord</h1>
 
@@ -57,9 +60,11 @@ const userInfo = await getUserInfo()
                  Posez vos questions sur votre programme, vos performances ou vos objectifs.
               </p>
 
-              <button type="button" className={styles.coachButton} aria-label="Lancer une conversation avec le coach AI">
-                <span className={styles.buttonLabel}>Lancer une conversation</span>
-              </button>
+              <ChatModal
+                profilePicture={profile.profilePicture}
+                buttonClassName={styles.coachButton}
+                labelClassName={styles.buttonLabel}
+              />
             </section>
 
             <section className={styles.profileSummary} aria-label="Résumé du profil">

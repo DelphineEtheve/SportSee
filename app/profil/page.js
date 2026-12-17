@@ -18,7 +18,8 @@ console.log (profile)
     <>
         
         <main className={styles.profilContainer} aria-label="Contenu principal de la page Mon Profil">
-            <DashboardHeader />
+            <DashboardHeader/>
+            
             <h1 className={styles.visuallyHidden}>Mon Profil</h1>
 
             <div className={styles.profilContent}>

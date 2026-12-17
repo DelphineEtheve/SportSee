@@ -10,7 +10,12 @@ import styles from "./ChatModal.module.css";
 
 
 
-export default function ChatModal() {
+export default function ChatModal({
+    profilePicture,
+    buttonClassName,
+    labelClassName,
+}) {
+
   // Référence vers la modale
   const dialogRef = useRef(null);
   const timeoutRef = useRef(null);
@@ -115,15 +120,15 @@ export default function ChatModal() {
     
         // Création de la réponse fictive
         const assistantMessage = {
-        id: crypto.randomUUID(),
-        role: "assistant",
-        content: mockChatMessages[1].content,
+            id: crypto.randomUUID(),
+            role: "assistant",
+            content: mockChatMessages[1].content,
         };
 
         // Ajout de la réponse à la conversation
         setMessages((previousMessages) => [
-        ...previousMessages,
-        assistantMessage,
+            ...previousMessages,
+            assistantMessage,
         ]);
 
         // Fin du chargement
@@ -139,10 +144,15 @@ export default function ChatModal() {
     <>
       <button
         type="button"
+        className={buttonClassName}
         onClick={openModal}
         aria-haspopup="dialog"
+        aria-label="Lancer une conversation avec le coach AI"
       >
-        Coach AI
+  
+        <span className={labelClassName}>
+            Lancer une conversation
+        </span>
       </button>
 
       <dialog
@@ -179,6 +189,7 @@ export default function ChatModal() {
                         <ChatMessage
                             key={item.id}
                             message={item}
+                            profilePicture={profilePicture}
                         />
                     ))}
 
