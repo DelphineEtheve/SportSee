@@ -14,6 +14,7 @@ export default function ChatModal() {
   // Référence vers la modale
   const dialogRef = useRef(null);
   const timeoutRef = useRef(null);
+  const messagesRef = useRef(null);
 
   // Message en cours de rédaction
   const [message, setMessage] = useState("");
@@ -31,10 +32,40 @@ export default function ChatModal() {
     };
   }, []);
 
+  // Défilement automatique de la conversation
+  useEffect(() => {
+    const container = messagesRef.current;
+
+    if (!container) {
+        return;
+    }
+
+   // Vérification des préférences d'accessibilité
+   const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+   ).matches;
+
+    // Défilement vers le dernier message
+    container.scrollTo({
+        top: container.scrollHeight,
+        behavior: prefersReducedMotion ? "instant" : "smooth",
+    });
+  }, [messages, isLoading]);
+
+
   // Ouverture de la modale
   function openModal() {
     dialogRef.current.showModal();
-  }
+
+    const container = messagesRef.current;
+
+    if (container) {
+        container.scrollTo({
+            top: container.scrollHeight,
+            behavior: "instant",
+        });
+    }
+}
 
   // Fermeture de la modale
   function closeModal() {
@@ -138,9 +169,11 @@ export default function ChatModal() {
             </h2>
             ) : (
                 <div
+                    ref={messagesRef}
                     className={styles.messages}
                     role="log"
                     aria-label="Conversation avec Coach AI"
+                    tabIndex={0}
                 >
                     {messages.map((item) => (
                         <ChatMessage
