@@ -1,6 +1,11 @@
 import styles from "./ChatInput.module.css";
 
-export default function ChatInput({ message, setMessage, onSend }) {
+export default function ChatInput({ 
+    message, 
+    setMessage, 
+    onSend,
+    isLoading,
+ }) {
 
     // Soumission du formulaire
     function handleSubmit(event) {
@@ -18,7 +23,7 @@ export default function ChatInput({ message, setMessage, onSend }) {
         ) {
             event.preventDefault();
 
-            if (!event.repeat) {
+            if (isLoading && !event.repeat) {
                 event.currentTarget.form.requestSubmit();
             }
         }
@@ -55,7 +60,7 @@ export default function ChatInput({ message, setMessage, onSend }) {
         type="submit"
         className={styles.sendButton}
         aria-label="Envoyer le message"
-        disabled={!message.trim()}
+        disabled={!message.trim()|| isLoading}
       >
         ↑
       </button>

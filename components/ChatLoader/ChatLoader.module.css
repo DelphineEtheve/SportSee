@@ -1,0 +1,130 @@
+/* Conteneur de l'animation */
+
+.loader {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+
+  width: 100%;
+
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+/* Avatar du Coach AI */
+
+.coachAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  background-color: #FCC1B6;
+  color: #ffffff;
+
+  border-radius: 50%;
+
+  font-size: 1.25rem;
+
+  flex-shrink: 0;
+}
+
+/* Conteneur des quatre points */
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  height: 16px;
+  margin-bottom: 4px;
+}
+
+/* Apparence des points */
+
+.dot {
+  display: block;
+
+  width: 8px;
+  height: 8px;
+
+  background-color: #ffb7ab;
+  border-radius: 50%;
+
+  animation: bounce 1.2s ease-in-out infinite;
+}
+
+/* Décalage de l'animation de chaque point */
+
+.dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.dot:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+/* Animation des points */
+
+@keyframes bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+
+  30% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Texte accessible aux lecteurs d'écran */
+
+.srOnly {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  overflow: hidden;
+
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Accessibilité : réduction des animations */
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    animation: none;
+  }
+}
+
+/* Adaptation aux petits écrans */
+
+@media (max-width: 768px) {
+  .loader {
+    gap: 10px;
+  }
+
+  .coachAvatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+  }
+}

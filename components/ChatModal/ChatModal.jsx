@@ -1,16 +1,19 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import ChatInput from "../ChatInput/ChatInput";
 import ChatSuggestions from "../ChatSuggestions/Chatsuggestions"; 
 import ChatMessage from "../ChatMessage/ChatMessage";
-//import { mockChatMessages } from "@/app/data/mockChatMessages";
+import ChatLoader from "../ChatLoader/ChatLoader";
+import { mockChatMessages } from "@/app/data/mockChatMessages";
 import styles from "./ChatModal.module.css";
+
 
 
 export default function ChatModal() {
   // Référence vers la modale
   const dialogRef = useRef(null);
+  const timeoutRef = useRef(null);
 
   // Message en cours de rédaction
   const [message, setMessage] = useState("");
@@ -18,8 +21,15 @@ export default function ChatModal() {
   // Ensemble des messages de la conversation
   const [messages, setMessages] = useState([]);
 
-  // Contenu du champ de saisie
-  //const [messages] = useState(mockChatMessages);
+  // État de chargement de la réponse
+  const [isLoading, setIsLoading] = useState(false);
+  
+  // Nettoyage de la temporisation
+  useEffect(() => {
+    return () => {
+        clearTimeout(timeoutRef.current);
+    };
+  }, []);
 
   // Ouverture de la modale
   function openModal() {
@@ -42,7 +52,11 @@ export default function ChatModal() {
     const trimmedMessage = message.trim();
 
     // Vérification du message
-    if (!trimmedMessage || trimmedMessage.length > 2000) {
+    if (
+        !trimmedMessage || 
+        trimmedMessage.length > 2000 || 
+        isLoading
+    ) {
         return;
     }
 
@@ -61,7 +75,34 @@ export default function ChatModal() {
 
     // Réinitialisation du champ de saisie
     setMessage("");
+
+     // Début du chargement
+    setIsLoading(true);
+
+    // Simulation du temps de réponse de l'IA
+    timeoutRef.current = setTimeout(() => {
+    
+        // Création de la réponse fictive
+        const assistantMessage = {
+        id: crypto.randomUUID(),
+        role: "assistant",
+        content: mockChatMessages[1].content,
+        };
+
+        // Ajout de la réponse à la conversation
+        setMessages((previousMessages) => [
+        ...previousMessages,
+        assistantMessage,
+        ]);
+
+        // Fin du chargement
+        setIsLoading(false);
+
+        timeoutRef.current = null;
+    }, 3000);
   }
+
+
 
   return (
     <>
@@ -107,6 +148,8 @@ export default function ChatModal() {
                             message={item}
                         />
                     ))}
+
+                    {isLoading && <ChatLoader />}
                 </div>
             )}
 
@@ -115,6 +158,7 @@ export default function ChatModal() {
                 message={message}
                 setMessage={setMessage}
                 onSend={handleSendMessage}
+                isLoading={isLoading}
             />
 
             <ChatSuggestions
