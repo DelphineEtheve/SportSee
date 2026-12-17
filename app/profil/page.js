@@ -11,7 +11,7 @@ export default async function MonProfilPage() {
  const { profile, statistics } = await getUserInfo()
 
     
-  
+console.log (profile)
  
 
   return (
@@ -30,7 +30,8 @@ export default async function MonProfilPage() {
                         <h2>Votre profil</h2>
                         <p>Âge : {profile.age}</p>
                         <p>Taille : {profile.height} cm</p>
-                        <p>Poids : {profile.weight} kg</p>                        
+                        <p>Poids : {profile.weight} kg</p> 
+                        <p>Objectif hebdomadaire : {profile.goal}</p>                       
                     </div>  
                 </section>
 

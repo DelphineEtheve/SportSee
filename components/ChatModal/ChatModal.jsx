@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import ChatInput from "../ChatInput/ChatInput";
 import ChatSuggestions from "../ChatSuggestions/Chatsuggestions"; 
 import ChatMessage from "../ChatMessage/ChatMessage";
-import { mockChatMessages } from "@/app/data/mockChatMessages";
+//import { mockChatMessages } from "@/app/data/mockChatMessages";
 import styles from "./ChatModal.module.css";
 
 
@@ -15,8 +15,11 @@ export default function ChatModal() {
   // Message en cours de rédaction
   const [message, setMessage] = useState("");
 
+  // Ensemble des messages de la conversation
+  const [messages, setMessages] = useState([]);
+
   // Contenu du champ de saisie
-  const [messages] = useState(mockChatMessages);
+  //const [messages] = useState(mockChatMessages);
 
   // Ouverture de la modale
   function openModal() {
@@ -31,6 +34,33 @@ export default function ChatModal() {
   // Sélection d'une question suggérée
   function handleSuggestionClick(suggestion) {
     setMessage(suggestion);
+  }
+
+  // Envoi d'un message utilisateur
+  function handleSendMessage() {
+    // Nettoyage du message
+    const trimmedMessage = message.trim();
+
+    // Vérification du message
+    if (!trimmedMessage || trimmedMessage.length > 2000) {
+        return;
+    }
+
+    // Création du nouveau message
+    const newMessage = {
+        id: crypto.randomUUID(),
+        role: "user",
+        content: trimmedMessage,
+    };
+
+     // Ajout du message à la conversation
+    setMessages((previousMessages) => [
+        ...previousMessages,
+        newMessage,
+    ]);
+
+    // Réinitialisation du champ de saisie
+    setMessage("");
   }
 
   return (
@@ -84,6 +114,7 @@ export default function ChatModal() {
             <ChatInput
                 message={message}
                 setMessage={setMessage}
+                onSend={handleSendMessage}
             />
 
             <ChatSuggestions

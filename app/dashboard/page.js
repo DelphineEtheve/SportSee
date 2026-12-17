@@ -25,7 +25,7 @@ const userInfo = await getUserInfo()
   // Récupération des données de l'utilisateur depuis le fichier mockSportsee.json
   //const {userActivity} = mockSportsee;
 
-  const { profile, statistics } = userInfo
+  const { profile, statistics, weeklyGoal } = userInfo
   const lifeTimeDistance = String(statistics.totalDistance)
 
  
@@ -37,7 +37,7 @@ const userInfo = await getUserInfo()
   statisticsKeys: Object.keys(userInfo?.statistics ?? {}),
 
 })
-  const weeklyGoal = userInfo?.weeklyGoal ?? 6; // Valeur par défaut si weeklyGoal est undefined
+  
   return (
   <>
    <div className={styles.dashboardContainer}> 

@@ -102,6 +102,18 @@
   transform: none;
 }
 
+/* Bouton d'envoi désactivé */
+
+.chatForm .sendButton:disabled {
+  background-color: var(--sportsee-blue);
+  color: #ffffff;
+
+  opacity: 0.5;
+  cursor: not-allowed;
+
+  transform: none;
+}
+
 /* Navigation au clavier */
 
 .chatForm .sendButton:focus-visible {

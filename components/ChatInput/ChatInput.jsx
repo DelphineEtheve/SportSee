@@ -1,10 +1,33 @@
 import styles from "./ChatInput.module.css";
 
-export default function ChatInput({ message, setMessage }) {
-  return (
+export default function ChatInput({ message, setMessage, onSend }) {
+
+    // Soumission du formulaire
+    function handleSubmit(event) {
+        event.preventDefault();
+
+        onSend();
+    }
+
+    // Gestion de la touche Entrée
+    function handleKeyDown(event) {
+        if (
+            event.key === "Enter" &&
+            !event.shiftKey &&
+            !event.nativeEvent.isComposing
+        ) {
+            event.preventDefault();
+
+            if (!event.repeat) {
+                event.currentTarget.form.requestSubmit();
+            }
+        }
+    }
+
+    return (
     <form
       className={styles.chatForm}
-      onSubmit={(event) => event.preventDefault()}
+      onSubmit={handleSubmit}
     >
       <div className={styles.inputContainer}>
 
@@ -19,10 +42,11 @@ export default function ChatInput({ message, setMessage }) {
           className={styles.textarea}
           placeholder="Comment puis-je vous aider ?"
           aria-label="Votre message au coach"
-          value={message}
-          onChange={(event) => setMessage(event.target.value)}
           maxLength={2000}
           rows={3}
+          value={message}
+          onChange={(event) => setMessage(event.target.value)}
+          onKeyDown={handleKeyDown}
         />
 
       </div>
@@ -31,6 +55,7 @@ export default function ChatInput({ message, setMessage }) {
         type="submit"
         className={styles.sendButton}
         aria-label="Envoyer le message"
+        disabled={!message.trim()}
       >
         ↑
       </button>
