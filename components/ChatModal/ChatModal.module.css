@@ -125,8 +125,6 @@
 
 /* Partie inférieure de la modale */
 
-/* Partie inférieure de la modale */
-
 .chatBottom {
   display: flex;
   flex-direction: column;
@@ -139,6 +137,25 @@
   padding-top: 40px;
 
   flex-shrink: 0;
+}
+
+/* Message d'erreur du chatbot */
+
+.errorMessage {
+  align-self: flex-start;
+
+  max-width: 75%;
+
+  padding: 16px 24px;
+
+  background-color: #fff1ef;
+  color: #a52a1c;
+
+  border: 1px solid #ffc9c1;
+  border-radius: 12px;
+
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 /* Adaptation aux petits écrans */

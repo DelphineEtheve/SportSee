@@ -5,7 +5,6 @@ import ChatInput from "../ChatInput/ChatInput";
 import ChatSuggestions from "../ChatSuggestions/Chatsuggestions"; 
 import ChatMessage from "../ChatMessage/ChatMessage";
 import ChatLoader from "../ChatLoader/ChatLoader";
-import { mockChatMessages } from "@/app/data/mockChatMessages";
 import styles from "./ChatModal.module.css";
 
 
@@ -18,7 +17,6 @@ export default function ChatModal({
 
   // Référence vers la modale
   const dialogRef = useRef(null);
-  const timeoutRef = useRef(null);
   const messagesRef = useRef(null);
 
   // Message en cours de rédaction
@@ -30,12 +28,8 @@ export default function ChatModal({
   // État de chargement de la réponse
   const [isLoading, setIsLoading] = useState(false);
   
-  // Nettoyage de la temporisation
-  useEffect(() => {
-    return () => {
-        clearTimeout(timeoutRef.current);
-    };
-  }, []);
+  // Message d'erreur
+  const [error, setError] = useState(null);
 
   // Défilement automatique de la conversation
   useEffect(() => {
@@ -55,7 +49,7 @@ export default function ChatModal({
         top: container.scrollHeight,
         behavior: prefersReducedMotion ? "instant" : "smooth",
     });
-  }, [messages, isLoading]);
+  }, [messages, isLoading, error]);
 
 
   // Ouverture de la modale
@@ -83,7 +77,7 @@ export default function ChatModal({
   }
 
   // Envoi d'un message utilisateur
-  function handleSendMessage() {
+  async function handleSendMessage() {
     // Nettoyage du message
     const trimmedMessage = message.trim();
 
@@ -95,6 +89,9 @@ export default function ChatModal({
     ) {
         return;
     }
+
+    // Réinitialisation de l'erreur précédente
+    setError(null);
 
     // Création du nouveau message
     const newMessage = {
@@ -115,27 +112,54 @@ export default function ChatModal({
      // Début du chargement
     setIsLoading(true);
 
-    // Simulation du temps de réponse de l'IA
-    timeoutRef.current = setTimeout(() => {
-    
-        // Création de la réponse fictive
-        const assistantMessage = {
-            id: crypto.randomUUID(),
-            role: "assistant",
-            content: mockChatMessages[1].content,
-        };
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
 
-        // Ajout de la réponse à la conversation
-        setMessages((previousMessages) => [
-            ...previousMessages,
-            assistantMessage,
-        ]);
+        headers: {
+          "Content-Type": "application/json",
+        },
 
-        // Fin du chargement
-        setIsLoading(false);
+        body: JSON.stringify({
+          message: trimmedMessage,
+        }),
+      });
+       
+      // Récupération de la réponse
+      const data = await response.json();
 
-        timeoutRef.current = null;
-    }, 3000);
+      // Vérification du statut HTTP
+      if (!response.ok) {
+        setError(
+          data.error || "Une erreur est survenue."
+        );
+
+        return;
+      }
+
+      // Création du message du Coach AI
+      const assistantMessage = {
+        id: crypto.randomUUID(),
+        role : "assistant",
+        content: data.reply,
+      };
+
+      // Ajout de la réponse à la conversation
+      setMessages((previousMessages)=> [
+        ...previousMessages,
+        assistantMessage,
+      ]);
+
+    } catch {
+        // Gestion des erreurs réseau
+        setError(
+          "Impossible de contacter le coach. Veuillez réessayer."
+        );
+
+    } finally {
+      // Fin du chargement, même en cas d'erreur
+      setIsLoading(false);
+    }
   }
 
 
@@ -185,6 +209,7 @@ export default function ChatModal({
                     aria-label="Conversation avec Coach AI"
                     tabIndex={0}
                 >
+                    {/* Affichage des messages*/}
                     {messages.map((item) => (
                         <ChatMessage
                             key={item.id}
@@ -193,7 +218,18 @@ export default function ChatModal({
                         />
                     ))}
 
+                    {/*Animation de chargement */}
                     {isLoading && <ChatLoader />}
+
+                    {/* Message d'erreur */}
+                    {error && (
+                      <p
+                        className={styles.errorMessage}
+                        role="alert"
+                      >
+                        {error}
+                      </p>
+                    )}
                 </div>
             )}
 
