@@ -1,5 +1,8 @@
+import { SYSTEM_PROMPT } from "@/lib/chatSystemPrompt";
+
 // Nombre maximal de caractères autorisés
 const MAX_MESSAGE_LENGTH = 2000;
+
 
 export async function POST(request) {
   // Récupération des données envoyées par le frontend
@@ -34,25 +37,25 @@ export async function POST(request) {
     );
   }
 
-     // Récupération de la clé API Mistral
-    const apiKey = process.env.MISTRAL_API_KEY;
+  // Récupération de la clé API Groq
+  const apiKey = process.env.GROQ_API_KEY?.trim();
 
-    // Vérification de la présence de la clé API
-    if (!apiKey) {
-     return Response.json(
-        { error: "La clé API Mistral est absente." },
-        { status: 500 }
-     );
-    }
+  // Vérification de la présence de la clé API
+  if (!apiKey) {
+    return Response.json(
+      { error: "Service non configuré." },
+      { status: 500 }
+    );
+  }
 
 
-      // Délai maximal de 15 secondes
-    const signal = AbortSignal.timeout(15000);
+  // Délai maximal de 15 secondes
+  const signal = AbortSignal.timeout(15000);
 
   try {
-    // Envoi du message à l'API Mistral
+    // Envoi du message à l'API Groq
     const response = await fetch(
-      "https://api.mistral.ai/v1/chat/completions",
+      "https://api.groq.com/openai/v1/chat/completions",
       {
         method: "POST",
 
@@ -62,16 +65,22 @@ export async function POST(request) {
         },
 
         body: JSON.stringify({
-          model: "mistral-small-latest",
+          model: "openai/gpt-oss-20b",
 
           messages: [
+            {
+              role: "system",
+              content: SYSTEM_PROMPT,
+            },
             {
               role: "user",
               content: message,
             },
           ],
 
-          max_tokens: 400,
+          reasoning_effort: "low",
+
+          max_completion_tokens: 1024,
         }),
 
         signal,
@@ -79,27 +88,33 @@ export async function POST(request) {
     );
 
     // Affichage du statut de la requête
-    console.info("Statut API Mistral :", response.status);
+    console.info("Statut Groq", response.status);
 
-    // Vérification de la réponse de Mistral
-   if (!response.ok) {
-  if (response.status === 402) {
-    const errorData = await response.json().catch(() => null);
+    // Gestion des limites d'utilisation de Groq
+    if (response.status === 429) {
+      return Response.json(
+        { error: "Limite atteinte. Réessaie plus tard." },
+        { status: 429 }
+      );
+    }
 
-    console.error("Erreur Mistral :", {
-      status: response.status,
-      type: errorData?.type,
-      code: errorData?.code,
-    });
-  }
+    // Vérification de la réponse de Groq
+if (!response.ok) {
+  const errorData = await response.json().catch(() => null);
+
+  console.error("Erreur Groq :", {
+    status: response.status,
+    type: errorData?.error?.type,
+    code: errorData?.error?.code,
+  });
 
   return Response.json(
-    { error: "Erreur lors de la communication avec Mistral." },
+    { error: "Le coach est indisponible." },
     { status: 502 }
   );
 }
 
-    // Récupération des données de Mistral
+    // Récupération des données de Groq
     const data = await response.json();
 
     // Extraction de la réponse de l'IA
@@ -108,31 +123,30 @@ export async function POST(request) {
     // Vérification de la réponse
     if (typeof reply !== "string" || !reply.trim()) {
       return Response.json(
-        { error: "La réponse de Mistral est invalide." },
+        { error: "La réponse du coach est invalide." },
         { status: 502 }
       );
     }
 
     // Envoi de la réponse au frontend
-    return Response.json({ reply });
+    return Response.json({ reply: reply.trim() });
 
   } catch {
-    // Gestion du délai dépassé
-    if (signal.aborted) {
-      return Response.json(
-        { error: "Mistral met trop de temps à répondre." },
-        { status: 504 }
-      );
-    }
-
-    // Gestion des erreurs de communication
-    return Response.json(
-      { error: "Impossible de contacter Mistral." },
-      { status: 502 }
+    // Journalisation de l'erreur sans données sensibles
+    console.warn(
+      signal.aborted
+        ? "Délai Groq dépassé"
+        : "Échec de la communication avec Groq"
     );
-  }
-  // Réponse temporaire du backend
- // return Response.json({
- //   reply: `J'ai bien reçu ton message : ${message}`,
- // });
+
+    // Gestion du délai dépassé et des erreurs réseau
+    return Response.json(
+      {
+        error: signal.aborted
+          ? "Le coach met trop de temps à répondre."
+          : "Impossible de joindre le coach.",
+      },
+      { status: signal.aborted ? 504 : 502 }
+    );
+  };
 }
