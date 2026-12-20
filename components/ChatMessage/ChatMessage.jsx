@@ -1,6 +1,10 @@
+import Image from "next/image";
 import styles from "./ChatMessage.module.css";
 
-export default function ChatMessage({ message }) {
+export default function ChatMessage({ 
+    message,
+    profilePicture,
+   }) {
   // Identifier l'auteur du message
   const isUser = message.role === "user";
 
@@ -16,7 +20,13 @@ export default function ChatMessage({ message }) {
           className={styles.coachAvatar}
           aria-hidden="true"
         >
-          ✦
+           <Image
+            src="/images/icone_ai.svg"
+            alt=""
+            width={24}
+            height={24}
+            className={styles.coachIcon}
+          />
         </div>
       )}
 
@@ -53,7 +63,15 @@ export default function ChatMessage({ message }) {
           className={styles.userAvatar}
           aria-hidden="true"
         >
-          👤
+           {profilePicture ? (
+            <img
+              src={profilePicture}
+              alt=""
+              className={styles.profileImage}
+            />
+          ) : (
+            <span>👤</span>
+          )}
         </div>
       )}
     </div>

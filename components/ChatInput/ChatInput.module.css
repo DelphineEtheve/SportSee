@@ -26,12 +26,21 @@
   gap: 12px;
 }
 
-/* Icône décorative */
+/* Icône décorative du champ de saisie */
 
 .icon {
-  color: #ff6b45;
-  font-size: 1.5rem;
-  line-height: 1;
+  display: block;
+
+  width: 24px;
+  height: 24px;
+
+  flex-shrink: 0;
+
+  background-color: #ffb7ab;
+
+  mask: url("/images/icone_ai.svg") center / contain no-repeat;
+
+  -webkit-mask: url("/images/icone_ai.svg") center / contain no-repeat;
 }
 
 /* Zone de saisie */

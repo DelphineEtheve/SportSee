@@ -36,12 +36,10 @@ export default function ChatInput({
     >
       <div className={styles.inputContainer}>
 
-        <span
-          className={styles.icon}
-          aria-hidden="true"
-        >
-          ✧
-        </span>
+       <span
+        className={styles.icon}
+        aria-hidden="true"
+      />
 
         <textarea
           className={styles.textarea}

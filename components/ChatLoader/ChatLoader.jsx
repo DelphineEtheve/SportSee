@@ -1,4 +1,5 @@
 import styles from "./ChatLoader.module.css";
+import Image from "next/image";
 
 export default function ChatLoader() {
   return (
@@ -11,7 +12,13 @@ export default function ChatLoader() {
         className={styles.coachAvatar}
         aria-hidden="true"
       >
-        ✦
+        <Image
+          src="/images/icone_ai.svg"
+          alt=""
+          width={24}
+          height={24}
+          className={styles.coachIcon}
+        />
       </div>
 
       {/* Points animés */}

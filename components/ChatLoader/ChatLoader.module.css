@@ -21,7 +21,7 @@
   width: 40px;
   height: 40px;
 
-  background-color: #FCC1B6;
+  background-color: #F4320B;
   color: #ffffff;
 
   border-radius: 50%;
@@ -29,6 +29,10 @@
   font-size: 1.25rem;
 
   flex-shrink: 0;
+}
+
+.coachIcon {
+  filter: brightness(0) invert(1);
 }
 
 /* Conteneur des quatre points */

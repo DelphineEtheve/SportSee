@@ -91,7 +91,7 @@
 /* Avatar du Coach AI */
 
 .coachAvatar {
-  background-color: #ff3b0a;
+  background-color: #F4320B;
   color: #ffffff;
 
   font-size: 1.25rem;
@@ -103,6 +103,24 @@
   background-color: #e8e8e8;
 
   font-size: 1.25rem;
+}
+
+/* Photo de profil de l'utilisateur */
+
+.profileImage {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Icône blanche du Coach AI */
+
+.coachIcon {
+  filter: brightness(0) invert(1);
 }
 
 /* Texte accessible aux lecteurs d'écran */
