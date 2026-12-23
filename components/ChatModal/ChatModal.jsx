@@ -5,6 +5,7 @@ import ChatInput from "../ChatInput/ChatInput";
 import ChatSuggestions from "../ChatSuggestions/Chatsuggestions"; 
 import ChatMessage from "../ChatMessage/ChatMessage";
 import ChatLoader from "../ChatLoader/ChatLoader";
+import getChatHistory from "@/lib/getChatHistory";
 import styles from "./ChatModal.module.css";
 
 
@@ -90,6 +91,9 @@ export default function ChatModal({
         return;
     }
 
+    // Préparation de l'historique de conversation
+    const history = getChatHistory(messages);
+
     // Réinitialisation de l'erreur précédente
     setError(null);
 
@@ -122,6 +126,7 @@ export default function ChatModal({
 
         body: JSON.stringify({
           message: trimmedMessage,
+          history,
         }),
       });
        

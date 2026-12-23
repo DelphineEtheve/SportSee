@@ -1,4 +1,10 @@
 import { SYSTEM_PROMPT } from "@/lib/chatSystemPrompt";
+import formatChatResponse from "@/lib/formatChatResponse";
+
+import {
+  MAX_HISTORY_LENGTH,
+  MAX_HISTORY_CHARS,
+} from "@/lib/getChatHistory";
 
 // Nombre maximal de caractères autorisés
 const MAX_MESSAGE_LENGTH = 2000;
@@ -37,6 +43,91 @@ export async function POST(request) {
     );
   }
 
+  // Récupération de l'historique de conversation
+  const history =
+    body.history === undefined ? [] : body.history;
+
+  // Vérification du type de l'historique
+  if (!Array.isArray(history)) {
+    return Response.json(
+      { error: "L'historique doit être un tableau." },
+      { status: 400 }
+    );
+  }
+
+  // Vérification du nombre de messages
+  if (history.length > MAX_HISTORY_LENGTH) {
+    return Response.json(
+      { error: "L'historique contient trop de messages." },
+      { status: 413 }
+    );
+  }
+
+  // Vérification des échanges complets
+  if (history.length % 2 !== 0) {
+    return Response.json(
+      { error: "L'historique est incomplet." },
+      { status: 400 }
+    );
+  }
+
+  // Préparation de l'historique validé
+  const validatedHistory = [];
+
+  let totalCharacters = 0;
+
+  // Validation de chaque message
+  for (let i = 0; i < history.length; i++) {
+    const item = history[i];
+
+    // Alternance des rôles utilisateur et assistant
+    const expectedRole = i % 2 === 0
+      ? "user"
+      : "assistant";
+
+    // Vérification du rôle et du contenu
+    if (
+      item?.role !== expectedRole ||
+      typeof item?.content !== "string" ||
+      !item.content.trim()
+    ) {
+      return Response.json(
+        { error: "Un message de l'historique est invalide." },
+        { status: 400 }
+      );
+    }
+
+    // Nettoyage du contenu
+    const content = item.content.trim();
+
+    // Limitation des anciens messages utilisateur
+    if (
+      item.role === "user" &&
+      content.length > MAX_MESSAGE_LENGTH
+    ) {
+      return Response.json(
+        { error: "Un message utilisateur est trop long." },
+        { status: 413 }
+      );
+    }
+
+    // Calcul de la taille totale de l'historique
+    totalCharacters += content.length;
+
+    if (totalCharacters > MAX_HISTORY_CHARS) {
+      return Response.json(
+        { error: "L'historique est trop volumineux." },
+        { status: 413 }
+      );
+    }
+
+    // Conservation exclusive des propriétés autorisées
+    validatedHistory.push({
+      role: item.role,
+      content,
+    });
+  }
+  
   // Récupération de la clé API Groq
   const apiKey = process.env.GROQ_API_KEY?.trim();
 
@@ -68,18 +159,28 @@ export async function POST(request) {
           model: "openai/gpt-oss-20b",
 
           messages: [
+             // Instructions du Coach AI
             {
               role: "system",
               content: SYSTEM_PROMPT,
             },
+            // Historique validé de la conversation
+            ...validatedHistory,
+
+            // Nouvelle question utilisateur
             {
               role: "user",
               content: message,
             },
           ],
 
+          // Limitation de la variabilité des réponses
+          temperature: 0.2,
+          
+          // Niveau d'effort de rainsonnement
           reasoning_effort: "low",
 
+          // Nombre maximal de tokens générés
           max_completion_tokens: 1024,
         }),
 
@@ -99,29 +200,33 @@ export async function POST(request) {
     }
 
     // Vérification de la réponse de Groq
-if (!response.ok) {
-  const errorData = await response.json().catch(() => null);
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
 
-  console.error("Erreur Groq :", {
-    status: response.status,
-    type: errorData?.error?.type,
-    code: errorData?.error?.code,
-  });
+      console.error("Erreur Groq :", {
+        status: response.status,
+        type: errorData?.error?.type,
+        code: errorData?.error?.code,
+      });
 
-  return Response.json(
-    { error: "Le coach est indisponible." },
-    { status: 502 }
-  );
-}
+      return Response.json(
+        { error: "Le coach est indisponible." },
+        { status: 502 }
+      );
+    }
 
     // Récupération des données de Groq
     const data = await response.json();
 
     // Extraction de la réponse de l'IA
-    const reply = data?.choices?.[0]?.message?.content;
+    const rawReply = data?.choices?.[0]?.message?.content;
+
+    // Nettoyage de la réponse nettoyée
+    const reply = formatChatResponse(rawReply);
+
 
     // Vérification de la réponse
-    if (typeof reply !== "string" || !reply.trim()) {
+    if (!reply) {
       return Response.json(
         { error: "La réponse du coach est invalide." },
         { status: 502 }
