@@ -156,7 +156,7 @@ export async function POST(request) {
         },
 
         body: JSON.stringify({
-          model: "openai/gpt-oss-20b",
+          model: "openai/gpt-oss-120b",
 
           messages: [
              // Instructions du Coach AI
@@ -218,10 +218,20 @@ export async function POST(request) {
     // Récupération des données de Groq
     const data = await response.json();
 
-    // Extraction de la réponse de l'IA
+    // Suivi de la consommation de tokens en développement
+    if (process.env.NODE_ENV === "development" && data.usage) {
+      console.table({
+        "Messages historiques": validatedHistory.length,
+        "Tokens d'entrée": data.usage.prompt_tokens,
+        "Tokens de sortie": data.usage.completion_tokens,
+        "Total des tokens": data.usage.total_tokens,
+      });
+    }
+
+    // Extraction de la réponse brute de l'IA
     const rawReply = data?.choices?.[0]?.message?.content;
 
-    // Nettoyage de la réponse nettoyée
+    // Nettoyage de la réponse
     const reply = formatChatResponse(rawReply);
 
 
