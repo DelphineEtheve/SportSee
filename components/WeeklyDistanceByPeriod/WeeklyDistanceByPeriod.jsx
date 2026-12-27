@@ -10,7 +10,7 @@ import {periodDateFormatter, toDateKey } from '@/lib/dateUtils'
 
 
 // Composant principal pour afficher la distance hebdomadaire sur une période de 4 semaines
-export default function WeeklyDistanceByPeriod({ sessions: initialSessions }) {
+export default function WeeklyDistanceByPeriod() {
   const [weekOffset, setWeekOffset] = useState(0)
   
 
@@ -26,10 +26,9 @@ export default function WeeklyDistanceByPeriod({ sessions: initialSessions }) {
   const startWeek = visibleWeeks[0].start
   const endWeek = visibleWeeks[visibleWeeks.length - 1].end
 
-  const { sessions, loadError } = useUserActivity(
+  const { sessions, loadError, isLoading} = useUserActivity(
     startWeek,
     endWeek,
-    initialSessions,
   )
 
   
@@ -55,10 +54,7 @@ const weeklyDistanceData = visibleWeeks.map(({ start, end }, index) => {
   }, 0)
   const averageDistance = totalDistance / weeklyDistanceData.length
 
-    //if (!visibleWeeks.length) {
-  //  return <p>Il n'y a pas de données pour cette période.</p>
-  //}
-
+  
     return (
   <>
     {/* En-tête du graphique avec la distance moyenne */}
@@ -110,10 +106,14 @@ const weeklyDistanceData = visibleWeeks.map(({ start, end }, index) => {
       )}
     </div>
 
-  {/*Appel du composant WeeklyDistanceChart pour afficher le graphique avec les données de distance hebdomadaire*/}
+  {/* Gestion du chargement des données */}
 
-  <WeeklyDistanceChart data={weeklyDistanceData} />
-   
+  {isLoading ? (
+    <p role="status">Chargement des performances…</p>
+  ) : !loadError ?(
+    /* Ton composant WeeklyDistanceChart actuel */
+    <WeeklyDistanceChart  data={weeklyDistanceData} />
+  ) : null}
 
   </>
 )

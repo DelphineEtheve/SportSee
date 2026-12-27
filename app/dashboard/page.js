@@ -7,7 +7,6 @@ import WeeklyDistanceByPeriod from '@/components/WeeklyDistanceByPeriod/WeeklyDi
 import DashboardFooter from '@/components/DashboardFooter/DashboardFooter'
 import ProfileIdentity from '@/components/ProfileIdentity/ProfileIdentity'
 import getUserInfo from '@/lib/getUserInfo'
-import getUserActivity from '@/lib/getUserActivity'
 import { CurrentWeekLabel, WeeklyActivityByWeek,} from '@/components/BrowserWeekComponents'
 export default async function DashboardPage() {
  
@@ -17,28 +16,10 @@ export default async function DashboardPage() {
 const userInfo = await getUserInfo()
 
 
-
-
-
-  const userActivity = await getUserActivity('2024-12-02', '2025-01-05')
-
- 
-  // Récupération des données de l'utilisateur depuis le fichier mockSportsee.json
-  //const {userActivity} = mockSportsee;
-
   const { profile, statistics, weeklyGoal } = userInfo
   const lifeTimeDistance = String(statistics.totalDistance)
 
  
-  // Données pour le graphique des courses hebdomadaires
-  //const weeklyGoal = 6;
-  console.log({
-  userInfoKeys: Object.keys(userInfo ?? {}),
-  profileKeys: Object.keys(userInfo?.profile ?? {}),
-  statisticsKeys: Object.keys(userInfo?.statistics ?? {}),
-
-})
-  
   return (
   <>
    <div className={styles.dashboardContainer}> 
@@ -84,15 +65,11 @@ const userInfo = await getUserInfo()
                       
             <div className={styles.performanceCharts}>
               <div className={styles.weeklyCard}> 
-                <WeeklyDistanceByPeriod 
-                   sessions={userActivity} 
-                />
+                <WeeklyDistanceByPeriod />
               </div>
 
               <div className={styles.weeklyCard}>
-                <HeartRateByWeek 
-                  sessions={userActivity} 
-                /> 
+                <HeartRateByWeek /> 
               </div>
             </div>
           </div>
@@ -102,8 +79,8 @@ const userInfo = await getUserInfo()
               <h2 className={styles.sectionTitle}>Cette semaine</h2>
               <CurrentWeekLabel className={styles.currentWeek} />
             </div>
+
               <WeeklyActivityByWeek
-                initialSessions={userActivity}
                 goal={weeklyGoal}
                 classNames={{
                   container: styles.weeklyRunsContainer,

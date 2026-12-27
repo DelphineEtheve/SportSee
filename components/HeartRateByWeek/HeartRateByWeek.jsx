@@ -9,16 +9,15 @@ import HeartRateChart from '@/components/HeartRateChart/HeartRateChart'
 import styles from './HeartRateByWeek.module.css'
 
 
-export default function HeartRateByWeek({ sessions: initialSessions }) {
+export default function HeartRateByWeek() {
   const { weekOffset, setWeekOffset } = useContext(ActivityPeriodContext)
   const { start, end } = getCalendarWeek(weekOffset)
   const startWeek = toDateKey(start)
   const endWeek = toDateKey(end)
 
-  const { sessions, loadError } = useUserActivity(
+  const { sessions, loadError, isLoading } = useUserActivity(
   startWeek,
   endWeek,
-  initialSessions,
   )
 
   
@@ -96,7 +95,14 @@ const heartRateData = Array.from({ length: 7 }, (_, dayOffset) => {
   <p role="alert">{loadError}</p>
 ) : (
   <>
-    {sessionsInWeek.length === 0 && <p>Aucune séance pour cette semaine.</p>}
+    {isLoading && (
+      <p role="status">Chargement des performances…</p>
+    )}
+
+    {!isLoading && !loadError && sessionsInWeek.length === 0 && (
+      <p>Aucune séance pour cette semaine.</p>
+    )}
+
     <HeartRateChart data={heartRateData} />
   </>
 )}

@@ -18,7 +18,6 @@ export default function WeeklyActivityByWeek({
     <WeeklyActivityForWeek
       startWeek={toDateKey(week.start)}
       endWeek={toDateKey(week.end)}
-      initialSessions={initialSessions}
       goal={goal}
       classNames={classNames}
     />
@@ -28,16 +27,23 @@ export default function WeeklyActivityByWeek({
 function WeeklyActivityForWeek({
   startWeek,
   endWeek,
-  initialSessions,
   goal,
   classNames,
 }) {
-  const { sessions, loadError } = useUserActivity(
+  const { sessions, loadError, isLoading } = useUserActivity(
     startWeek,
     endWeek,
-    initialSessions,
   )
 
+  if (isLoading) {
+    return (
+      <p role="status">
+        Chargement des activités de la semaine…
+      </p>
+    )
+  }
+
+  
   const weeklySessions = sessions.filter(
     (session) => session.date >= startWeek && session.date <= endWeek,
   )
