@@ -8,6 +8,10 @@ import DashboardFooter from '@/components/DashboardFooter/DashboardFooter'
 import ProfileIdentity from '@/components/ProfileIdentity/ProfileIdentity'
 import getUserInfo from '@/lib/getUserInfo'
 import { CurrentWeekLabel, WeeklyActivityByWeek,} from '@/components/BrowserWeekComponents'
+
+import getRecentRuns from '@/lib/getRecentRuns'
+import buildChatUserContext from '@/lib/buildChatUserContext'
+
 export default async function DashboardPage() {
  
   
@@ -15,6 +19,32 @@ export default async function DashboardPage() {
  
 const userInfo = await getUserInfo()
 
+// Test temporaire de récupération des données du chatbot
+if (process.env.NODE_ENV === 'development') {
+  const recentRuns = await getRecentRuns(
+    userInfo.profile.createdAt
+  )
+
+  const chatContext = buildChatUserContext(
+    userInfo,
+    recentRuns
+  )
+
+  console.log('Test du contexte sportif du chatbot')
+
+  console.log({
+    nombreDeCourses: chatContext.recentRuns.length,
+
+    profilDisponible: Boolean(chatContext.profile),
+
+    statistiquesDisponibles: Boolean(chatContext.statistics),
+
+    triDecroissant: chatContext.recentRuns.every(
+      (run, index, runs) =>
+        index === 0 || run.date <= runs[index - 1].date
+    ),
+  })
+}
 
   const { profile, statistics, weeklyGoal } = userInfo
   const lifeTimeDistance = String(statistics.totalDistance)
