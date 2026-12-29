@@ -37,31 +37,34 @@ export default function ChatModal({
   const [sessionLost, setSessionLost] = useState(false);
 
   // Défilement automatique de la conversation
-  useEffect(() => {
-    const container = messagesRef.current;
+useEffect(() => {
+  const container = messagesRef.current;
 
-    if (!container) {
-        return;
-    }
+  if (!container) {
+    return;
+  }
 
-  // Déplacement du focus lors de la perte de session
-  useEffect(() => {
-    if (sessionLost && dialogRef.current?.open) {
-      reconnectButtonRef.current?.focus();
-    }
-  }, [sessionLost]);
+  // Vérification des préférences d'accessibilité
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
-   // Vérification des préférences d'accessibilité
-   const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-   ).matches;
+  // Défilement vers le dernier message
+  container.scrollTo({
+    top: container.scrollHeight,
+    behavior: prefersReducedMotion ? "instant" : "smooth",
+  });
 
-    // Défilement vers le dernier message
-    container.scrollTo({
-        top: container.scrollHeight,
-        behavior: prefersReducedMotion ? "instant" : "smooth",
-    });
-  }, [messages, isLoading, error]);
+}, [messages, isLoading, error]);
+
+
+// Déplacement du focus lors de la perte de session
+useEffect(() => {
+  if (sessionLost && dialogRef.current?.open) {
+    reconnectButtonRef.current?.focus();
+  }
+
+}, [sessionLost]);
 
 
   // Ouverture de la modale
@@ -86,6 +89,27 @@ export default function ChatModal({
   // Retour vers la page de connexion
   function handleReconnect() {
     window.location.replace("/");
+  }
+
+  // Empêche la fermeture native si la session est perdue
+  function handleCancel(event) {
+    if (sessionLost) {
+      event.preventDefault();
+    }
+  }
+
+  // Gestion de l'enfoncement de la touche Échap
+  function handleDialogKeyDown(event) {
+    if (event.key === "Escape" && sessionLost) {
+      event.preventDefault();
+   }
+  }
+
+  // Gestion du relâchement de la touche Échap
+  function handleDialogKeyUp(event) {
+    if (event.key === "Escape" && sessionLost) {
+      handleReconnect();
+    }
   }
 
   // Sélection d'une question suggérée
@@ -149,7 +173,7 @@ export default function ChatModal({
        
       // Gestion des erreurs d'authentification
       if (response.status === 401 || response.status === 403) {
-
+          
         // Suppression de la conversation
         setMessages([]);
 
@@ -232,6 +256,9 @@ export default function ChatModal({
         ref={dialogRef}
         className={styles.modal}
         aria-label="Coach AI SportSee"
+        onCancel={handleCancel}
+        onKeyDown={handleDialogKeyDown}
+        onKeyUp={handleDialogKeyUp}
         onClose={() => {
           if (sessionLost) {
             handleReconnect();
