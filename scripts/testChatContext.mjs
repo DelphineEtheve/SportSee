@@ -43,8 +43,5 @@ const context = buildChatUserContext(userInfo, userActivity)
 console.log('Profil sélectionné')
 console.log(context.profile)
 
-console.log('Statistiques générales')
-console.log(context.statistics)
-
 console.log('Courses récentes')
 console.table(context.recentRuns)
