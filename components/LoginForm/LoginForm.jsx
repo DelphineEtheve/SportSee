@@ -5,6 +5,11 @@ import {useRouter} from "next/navigation";
 import {useState } from "react";
 import styles from './LoginForm.module.css';
 
+import {
+  notifySessionChange,
+  SESSION_EVENTS,
+} from "@/lib/sessionChannel";
+
 export default function LoginForm() {
   const { login } = useLogin()
   const router = useRouter()
@@ -19,7 +24,13 @@ async function handleSubmit(event) {
         const password = formData.get('password')
 
     try {
+        // Authentification de l'utilisateur
         await login({ username, password })
+
+        // Information des autres onglets
+        notifySessionChange(SESSION_EVENTS.LOGIN)
+
+        // Accès au dashboard
         router.replace('/dashboard')
     } catch (error) {
         setErrorMessage("La connexion a échoué. Vérifiez vos identifiants et réessayez.")

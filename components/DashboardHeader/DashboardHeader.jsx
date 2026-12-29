@@ -3,11 +3,14 @@ import Link from 'next/link'
 import styles from './DashboardHeader.module.css'
 import AnimatedLogoIcon from '../AnimatedLogoIcon/AnimatedLogoIcon'
 import LogoutButton from '../Logout/LogoutButton'
+import SessionSync from '../SessionSync/SessionSync'
 
 
 export default function DashboardHeader() {
   return (
     <header className={styles.header}>
+      <SessionSync />
+
       <Link className={styles.logoLink} href="/dashboard" aria-label="SportSee — Tableau de bord">
         <AnimatedLogoIcon />
         <Image
