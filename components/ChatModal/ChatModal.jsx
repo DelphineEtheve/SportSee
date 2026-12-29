@@ -19,6 +19,7 @@ export default function ChatModal({
   // Référence vers la modale
   const dialogRef = useRef(null);
   const messagesRef = useRef(null);
+  const reconnectButtonRef = useRef(null);
 
   // Message en cours de rédaction
   const [message, setMessage] = useState("");
@@ -32,6 +33,9 @@ export default function ChatModal({
   // Message d'erreur
   const [error, setError] = useState(null);
 
+  // Perte de la session utilisateur
+  const [sessionLost, setSessionLost] = useState(false);
+
   // Défilement automatique de la conversation
   useEffect(() => {
     const container = messagesRef.current;
@@ -39,6 +43,13 @@ export default function ChatModal({
     if (!container) {
         return;
     }
+
+  // Déplacement du focus lors de la perte de session
+  useEffect(() => {
+    if (sessionLost && dialogRef.current?.open) {
+      reconnectButtonRef.current?.focus();
+    }
+  }, [sessionLost]);
 
    // Vérification des préférences d'accessibilité
    const prefersReducedMotion = window.matchMedia(
@@ -72,6 +83,11 @@ export default function ChatModal({
     dialogRef.current.close();
   }
 
+  // Retour vers la page de connexion
+  function handleReconnect() {
+    window.location.replace("/");
+  }
+
   // Sélection d'une question suggérée
   function handleSuggestionClick(suggestion) {
     setMessage(suggestion);
@@ -86,7 +102,8 @@ export default function ChatModal({
     if (
         !trimmedMessage || 
         trimmedMessage.length > 2000 || 
-        isLoading
+        isLoading ||
+        sessionLost
     ) {
         return;
     }
@@ -130,14 +147,41 @@ export default function ChatModal({
         }),
       });
        
+      // Gestion des erreurs d'authentification
+      if (response.status === 401 || response.status === 403) {
+
+        // Suppression de la conversation
+        setMessages([]);
+
+        // Suppression du message en cours de rédaction
+        setMessage("");
+
+        // Signalement de la perte de session
+        setSessionLost(true);
+
+        // Message adapté au statut HTTP
+        setError(
+          response.status === 401
+            ? "Votre session a expiré. Veuillez vous reconnecter."
+            : "L'accès à vos données est refusé. Veuillez vous reconnecter."
+        );
+
+        // Retour à la connexion si la modale a déjà été fermée
+        if (!dialogRef.current?.open) {
+          handleReconnect();
+        }
+
+        return;
+      }
+
       // Récupération de la réponse
       const data = await response.json();
 
-      // Vérification du statut HTTP
+      // Gestion des autres erreurs HTTP
       if (!response.ok) {
         setError(
-          data.error || "Une erreur est survenue."
-        );
+        data.error || "Une erreur est survenue."
+      );
 
         return;
       }
@@ -187,8 +231,14 @@ export default function ChatModal({
       <dialog
         ref={dialogRef}
         className={styles.modal}
-        aria-labelledby="Coach AI Sportsee"
+        aria-label="Coach AI SportSee"
+        onClose={() => {
+          if (sessionLost) {
+            handleReconnect();
+          }
+        }}
       >
+
         <div className={styles.modalContent}>
 
           <button
@@ -200,57 +250,89 @@ export default function ChatModal({
             <span aria-hidden="true">×</span>
           </button>
 
-          {messages.length === 0 ? (
-            <h2 className={styles.title}>
-                Posez vos questions sur votre programme,
+          {/* Gestion de la perte de session */}
+          {sessionLost ? (
+            <div className={styles.sessionError}>
+
+              <h2 className={styles.sessionTitle}>
+                Connexion requise
+              </h2>
+
+               <p
+                className={styles.errorMessage}
+                role="alert"
+              >
+               {error}
+              </p>
+
+              <button
+                ref={reconnectButtonRef}
+                type="button"
+                className={styles.reconnectButton}
+                onClick={handleReconnect}
+              >
+                Se reconnecter
+              </button>
+
+            </div>
+          ) : (
+            <>
+              {/* Affichage du titre ou de la conversation */}
+              {messages.length === 0 ? (
+                <h2 className={styles.title}>
+                   Posez vos questions sur votre programme,
                 <br />
-                vos performances ou vos objectifs
-            </h2>
-            ) : (
+                  vos performances ou vos objectifs
+                </h2>
+              ) : (
                 <div
-                    ref={messagesRef}
-                    className={styles.messages}
-                    role="log"
-                    aria-label="Conversation avec Coach AI"
-                    tabIndex={0}
+                  ref={messagesRef}
+                  className={styles.messages}
+                  role="log"
+                  aria-label="Conversation avec Coach AI"
+                  tabIndex={0}
                 >
-                    {/* Affichage des messages*/}
-                    {messages.map((item) => (
-                        <ChatMessage
-                            key={item.id}
-                            message={item}
-                            profilePicture={profilePicture}
-                        />
-                    ))}
+     
+                 {/* Affichage des messages */}
+                 {messages.map((item) => (
+                  <ChatMessage
+                    key={item.id}
+                    message={item}
+                    profilePicture={profilePicture}
+                  />
+                 ))}
 
-                    {/*Animation de chargement */}
-                    {isLoading && <ChatLoader />}
+                 {/* Animation de chargement */}
+                 {isLoading && <ChatLoader />}
 
-                    {/* Message d'erreur */}
-                    {error && (
-                      <p
-                        className={styles.errorMessage}
-                        role="alert"
-                      >
-                        {error}
-                      </p>
-                    )}
+                 {/* Gestion des autres erreurs */}
+                 {error && (
+                    <p
+                     className={styles.errorMessage}
+                     role="alert"
+                    >
+                     {error}
+                    </p>
+                  )}
                 </div>
-            )}
+              )}
 
-          <div className={styles.chatBottom}>
-            <ChatInput
-                message={message}
-                setMessage={setMessage}
-                onSend={handleSendMessage}
-                isLoading={isLoading}
-            />
+              {/* Zone de saisie et suggestions */}
+              <div className={styles.chatBottom}>
+                <ChatInput
+                  message={message}
+                  setMessage={setMessage}
+                  onSend={handleSendMessage}
+                  isLoading={isLoading}
+                />
 
-            <ChatSuggestions
-                onSelect={handleSuggestionClick}
-            />
-          </div>
-        </div>
+                <ChatSuggestions
+                  onSelect={handleSuggestionClick}
+                />
+              </div>
+            </>
+          )}
+        </div> 
       </dialog>
     </>
   );

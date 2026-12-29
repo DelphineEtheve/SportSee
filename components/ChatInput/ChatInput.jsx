@@ -23,7 +23,7 @@ export default function ChatInput({
         ) {
             event.preventDefault();
 
-            if (isLoading && !event.repeat) {
+            if (!isLoading && !event.repeat) {
                 event.currentTarget.form.requestSubmit();
             }
         }
