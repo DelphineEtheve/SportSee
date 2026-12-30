@@ -2,9 +2,10 @@ import assert from 'node:assert/strict'
 
 import calculateWeeklyStats, {
   summarizeWeeklyGoal,
-} from './lib/calculateWeeklyStats.js'
-import getCalendarWeek from './lib/getCalendarWeek.js'
-import { toDateKey } from './lib/dateUtils.js'
+} from '../lib/calculateWeeklyStats.js'
+
+import getCalendarWeek from '../lib/getCalendarWeek.js'
+import { toDateKey } from '../lib/dateUtils.js'
 
 // ======================================================
 // DONNÉES DE TEST

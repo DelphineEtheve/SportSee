@@ -30,8 +30,12 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# Variables d'environnement
 .env*
+
+# Modèle de configuration sans données sensibles
+!.env.example
+
 
 # vercel
 .vercel

@@ -2,12 +2,17 @@
   "name": "sportsee",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "lint": "eslint .",
+  "test": "npm run test:running && npm run test:weekly",
+  "test:running": "node scripts/testRunningStats.mjs",
+  "test:weekly": "node scripts/testWeeklyStats.mjs",
+  "test:context": "node scripts/testChatContext.mjs"
+},
   "dependencies": {
     "next": "16.4.6",
     "react": "19.3.0",
