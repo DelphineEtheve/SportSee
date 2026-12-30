@@ -64,9 +64,11 @@ export default function ChatMessage({
           aria-hidden="true"
         >
            {profilePicture ? (
-            <img
+            <Image
               src={profilePicture}
               alt=""
+              fill
+              unoptimized
               className={styles.profileImage}
             />
           ) : (
