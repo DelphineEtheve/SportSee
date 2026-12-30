@@ -356,6 +356,11 @@ useEffect(() => {
                 <ChatSuggestions
                   onSelect={handleSuggestionClick}
                 />
+                <p className={styles.disclaimer}>
+                  Coach AI peut commettre des erreurs. Ses conseils
+                  sont indicatifs et ne remplacent pas l’avis d’un
+                  professionnel du sport ou de santé.
+                </p>
               </div>
             </>
           )}

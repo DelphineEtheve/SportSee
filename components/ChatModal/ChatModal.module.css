@@ -236,6 +236,20 @@
   transform: none;
 }
 
+/* Information sur les limites du coach IA */
+
+.disclaimer {
+  margin: 0;
+
+  color: #666666;
+
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+
+  text-align: center;
+}
+
 /* Adaptation aux petits écrans */
 
 @media (max-width: 768px) {
