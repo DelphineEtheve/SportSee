@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 
-import calculateWeeklyStats from './lib/calculateWeeklyStats.js'
+import calculateWeeklyStats, {
+  summarizeWeeklyGoal,
+} from './lib/calculateWeeklyStats.js'
 import getCalendarWeek from './lib/getCalendarWeek.js'
 import { toDateKey } from './lib/dateUtils.js'
 
@@ -372,6 +374,117 @@ assert.equal(
 
 console.log(
   "✅ Test 12 - Gestion du changement d'année"
+)
+
+// ======================================================
+// TEST 13 - OBJECTIF HEBDOMADAIRE DE SOPHIE
+// ======================================================
+
+const sophieWeeks = [
+  { runsCount: 1 },
+  { runsCount: 3 },
+  { runsCount: 0 },
+  { runsCount: 0 },
+]
+
+const sophieGoalStats = summarizeWeeklyGoal(
+  sophieWeeks,
+  2
+)
+
+assert.deepEqual(sophieGoalStats, {
+  weeksAtGoal: 1,
+  weeksWithoutRuns: 2,
+})
+
+console.log(
+  '✅ Test 13 - Objectif hebdomadaire de Sophie'
+)
+
+// ======================================================
+// TEST 14 - OBJECTIF HEBDOMADAIRE D'EMMA
+// ======================================================
+
+const emmaWeeks = [
+  { runsCount: 2 },
+  { runsCount: 2 },
+  { runsCount: 3 },
+  { runsCount: 2 },
+]
+
+const emmaGoalStats = summarizeWeeklyGoal(
+  emmaWeeks,
+  3
+)
+
+assert.deepEqual(emmaGoalStats, {
+  weeksAtGoal: 1,
+  weeksWithoutRuns: 0,
+})
+
+console.log(
+  "✅ Test 14 - Objectif hebdomadaire d'Emma"
+)
+
+// ======================================================
+// TEST 15 - OBJECTIF NON RENSEIGNÉ
+// ======================================================
+
+const missingGoalStats = summarizeWeeklyGoal(
+  sophieWeeks,
+  null
+)
+
+assert.deepEqual(missingGoalStats, {
+  weeksAtGoal: null,
+  weeksWithoutRuns: 2,
+})
+
+console.log(
+  '✅ Test 15 - Objectif non renseigné'
+)
+
+// ======================================================
+// TEST 16 - AUCUNE SEMAINE DISPONIBLE
+// ======================================================
+
+const unavailableWeeksStats = summarizeWeeklyGoal(
+  [],
+  2
+)
+
+assert.deepEqual(unavailableWeeksStats, {
+  weeksAtGoal: null,
+  weeksWithoutRuns: 0,
+})
+
+console.log(
+  '✅ Test 16 - Aucune semaine disponible'
+)
+
+// ======================================================
+// TEST 17 - OBJECTIF ATTEINT OU DÉPASSÉ
+// ======================================================
+
+const successfulWeeks = [
+  { runsCount: 2 },
+  { runsCount: 3 },
+  { runsCount: 4 },
+  { runsCount: 2 },
+]
+
+const successfulGoalStats = summarizeWeeklyGoal(
+  successfulWeeks,
+  2
+)
+
+assert.deepEqual(successfulGoalStats, {
+  weeksAtGoal: 4,
+  weeksWithoutRuns: 0,
+})
+
+console.log(
+  '✅ Test 17 - Objectif atteint ou dépassé'
 )
 
 // ======================================================
