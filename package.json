@@ -8,7 +8,7 @@
   "build": "next build",
   "start": "next start",
   "lint": "eslint .",
-  "test": "npm run test:running && npm run test:weekly",
+   "test": "npm run test:running && npm run test:weekly && npm run test:context",
   "test:running": "node scripts/testRunningStats.mjs",
   "test:weekly": "node scripts/testWeeklyStats.mjs",
   "test:context": "node scripts/testChatContext.mjs"
