@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import ChatInput from "../ChatInput/ChatInput";
-import ChatSuggestions from "../ChatSuggestions/Chatsuggestions"; 
+import ChatSuggestions from "../ChatSuggestions/ChatSuggestions"; 
 import ChatMessage from "../ChatMessage/ChatMessage";
 import ChatLoader from "../ChatLoader/ChatLoader";
 import getChatHistory from "@/lib/getChatHistory";
