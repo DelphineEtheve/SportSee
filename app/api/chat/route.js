@@ -240,9 +240,6 @@ export async function POST(request) {
       }
     );
 
-    // Affichage du statut de la requête
-    console.info("Statut Groq", response.status);
-
     // Gestion des limites d'utilisation de Groq
     if (response.status === 429) {
       return Response.json(
@@ -269,33 +266,6 @@ export async function POST(request) {
 
     // Récupération des données de Groq
     const data = await response.json();
-
-  // Suivi de la consommation et du volume des données
-if (process.env.NODE_ENV === "development" && data.usage) {
-  const historyCharacters = validatedHistory.reduce(
-    (total, item) => total + item.content.length,
-    0
-  );
-
-  const totalRequestCharacters = messages.reduce(
-    (total, item) => total + item.content.length,
-    0
-  );
-
-  console.table({
-    "Prompt système (caractères)": SYSTEM_PROMPT.length,
-    "Contexte utilisateur (caractères)": userContext.length,
-    "Message système complet (caractères)": systemContent.length,
-    "Messages historiques": validatedHistory.length,
-    "Historique (caractères)": historyCharacters,
-    "Question (caractères)": message.length,
-    "Nombre total de messages": messages.length,
-    "Contenu total (caractères)": totalRequestCharacters,
-    "Tokens d'entrée": data.usage.prompt_tokens,
-    "Tokens de sortie": data.usage.completion_tokens,
-    "Total des tokens": data.usage.total_tokens,
-  });
-}
 
     // Extraction de la réponse brute de l'IA
     const rawReply = data?.choices?.[0]?.message?.content;
@@ -332,5 +302,5 @@ if (process.env.NODE_ENV === "development" && data.usage) {
       },
       { status: signal.aborted ? 504 : 502 }
     );
-  };
+  }
 }

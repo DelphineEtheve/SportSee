@@ -11,10 +11,7 @@ export default async function MonProfilPage() {
  const { profile, statistics } = await getUserInfo()
 
     
-console.log (profile)
- 
-
-  return (
+ return (
     <>
         
         <main className={styles.profilContainer} aria-label="Contenu principal de la page Mon Profil">
