@@ -111,7 +111,6 @@ const weeklyDistanceData = visibleWeeks.map(({ start, end }, index) => {
   {isLoading ? (
     <p role="status">Chargement des performances…</p>
   ) : !loadError ?(
-    /* Ton composant WeeklyDistanceChart actuel */
     <WeeklyDistanceChart  data={weeklyDistanceData} />
   ) : null}
 

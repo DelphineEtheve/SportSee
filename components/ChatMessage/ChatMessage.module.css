@@ -98,7 +98,7 @@
   font-size: 1.25rem;
 }
 
-/* Avatar temporaire de l'utilisateur */
+/* Avatar de l'utilisateur en l'absence de photo*/
 
 .userAvatar {
   background-color: #e8e8e8;
